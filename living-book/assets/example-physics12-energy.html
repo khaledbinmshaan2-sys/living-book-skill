@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الكتاب الحي · الدرس ٣-١ حفظ (بقاء) الطاقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Sora:wght@500&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@500;700&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* الخط: ثمانية إن كان مثبتًا على الجهاز، وإلا IBM Plex Sans Arabic */
+
+:root{--desk:#d3dedc;--paper:#ffffff;--paper2:#f2f8f7;--ink:#1f2a2a;--mute:#56706e;--pur:#1d7470;--pur2:#3a9898;--tint:#e2f2f0;--inkblue:#1d4ea8;--grid:#cfe2df;--shadow:rgba(10,50,48,.30);--ok:#2b9348;--bad:#c92a2a}
+[data-theme=dark]{--desk:#0c1615;--paper:#172423;--paper2:#1e2f2e;--ink:#e8f4f2;--mute:#9fbcb8;--pur:#74d0c8;--pur2:#9fe2db;--tint:#21403d;--inkblue:#8fb8ff;--grid:#335250;--shadow:rgba(0,0,0,.65);--ok:#5fd37d;--bad:#ff8787}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,var(--desk),color-mix(in srgb,var(--desk) 80%,#000));font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--ink);overflow:hidden;transition:background .4s}
+#badge{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:15;background:var(--pur);color:#fff;font:700 clamp(12px,1.05vw,16px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;padding:6px 22px;border-radius:999px;box-shadow:0 3px 10px var(--shadow);white-space:nowrap}
+[data-theme=dark] #badge{color:#0b2423}
+#stage{position:absolute;inset:50px 14px 90px 14px;display:flex;justify-content:center;perspective:2400px}
+#paper{width:min(100%,1560px);height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;background:
+ var(--paper);
+ border:8px solid var(--pur);border-radius:16px 8px 8px 16px;
+ box-shadow:0 22px 46px var(--shadow),inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px var(--pur2),inset -26px 0 34px -20px rgba(0,0,0,.28);
+ transform-origin:right center;transition:background .4s}
+#paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.35));opacity:0}
+.turn-out-f{animation:outF .34s ease-in forwards}.turn-out-b{animation:outB .34s ease-in forwards}.turn-in{animation:inP .4s ease-out}
+.turn-out-f::after,.turn-out-b::after{animation:shade .34s ease-in forwards}
+@keyframes outF{to{transform:rotateY(-88deg)}}@keyframes outB{to{transform:rotateY(88deg)}}
+@keyframes inP{from{transform:rotateY(88deg);opacity:.6}to{transform:rotateY(0);opacity:1}}
+@keyframes shade{to{opacity:1}}
+.runhead{display:flex;justify-content:space-between;gap:12px;padding:9px 24px 7px;font:700 clamp(12px,1vw,15px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--pur);border-bottom:1.5px solid var(--grid);flex:none}
+.runhead .sub{color:var(--mute);font-weight:500}
+#pbody{flex:1;overflow:auto;overscroll-behavior:contain}
+.cols{display:grid;grid-template-columns:1fr 1.2fr .82fr;gap:20px;padding:14px 24px 26px;align-items:start}
+.col{min-width:0}
+h1{font:800 clamp(28px,2.6vw,48px)/1.3 Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--pur);margin:.1em 0 .3em}
+h1 small{display:block;font:italic 400 .42em 'Noto Serif',serif;direction:ltr;text-align:right;color:var(--mute);margin-top:2px}
+h3{font:800 clamp(18px,1.5vw,26px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--pur);margin:.6em 0 .2em}
+.col.text p,.col.text li{font-size:clamp(17px,1.38vw,26px);line-height:2}
+.col.text p{margin:.3em 0}
+.term{font-weight:700;color:var(--ink)}
+.term i{font:italic 400 .82em 'Noto Serif',serif;direction:ltr;unicode-bidi:isolate;color:var(--pur2);margin:0 .4em}
+.m{direction:ltr;unicode-bidi:isolate;font-family:'Noto Serif',serif;font-style:italic;white-space:nowrap}
+.eqbox{direction:ltr;text-align:center;border:2.5px solid var(--pur);background:var(--tint);border-radius:10px;padding:10px 16px;margin:10px 0;font:italic clamp(19px,1.6vw,30px)/1.7 'Noto Serif',serif}
+.eqbox sub{font-size:.65em}.eqbox bdi{font-style:normal;font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.goals{padding-inline-start:1.2em;margin:.2em 0}.goals li{margin:.1em 0}
+.kicker{font:700 clamp(13px,1.05vw,17px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+figure{margin:0 0 12px}
+.fsvg{width:100%;height:auto;display:block;direction:ltr;background:var(--paper2);border:1.5px solid var(--grid);border-radius:10px;user-select:none;-webkit-user-select:none}
+.fsvg text{font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif;fill:var(--ink);font-weight:700;font-size:15px}
+.fsvg .tk{font-size:13px;fill:var(--mute)}.fsvg .bv{font-size:14px}.fsvg .bl{font-size:16px;font-weight:800}.fsvg .big{font-size:20px}
+.fsvg .ink{stroke:var(--ink);stroke-width:2;fill:none}.fsvg .ground{stroke:var(--ink);stroke-width:3}
+.fsvg .dash{stroke:var(--mute);stroke-width:1.6;stroke-dasharray:6 5;fill:none}.fsvg .axis{stroke:var(--ink);stroke-width:2}
+figcaption{font:500 clamp(14px,1.1vw,19px)/1.7 Thmanyah,"IBM Plex Sans Arabic",sans-serif;margin-top:6px;color:var(--ink)}
+figcaption b{color:var(--pur);font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.ctrl{display:grid;gap:10px;padding:12px 14px;background:var(--paper2);border:1.5px solid var(--grid);border-radius:12px}
+.row{display:grid;grid-template-columns:minmax(90px,auto) 1fr minmax(78px,auto);gap:12px;align-items:center}
+.row .lb{font:700 clamp(14px,1.1vw,19px) Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.row output{font:800 clamp(14px,1.1vw,19px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--pur);text-align:start}
+input[type=range]{direction:ltr;-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--grid);border-radius:6px}
+input[type=range]::-moz-range-track{height:8px;background:var(--grid);border-radius:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--pur);border:3px solid var(--paper);box-shadow:0 2px 6px var(--shadow)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--pur);border:3px solid var(--paper)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:800 clamp(16px,1.3vw,22px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;background:#14504e;color:#fff;border:2px solid #14504e;border-radius:12px;padding:8px 28px;min-height:48px;box-shadow:0 4px 0 #0b3332;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0b3332}
+.btn.ghost{background:transparent;color:var(--pur);border-color:var(--pur);box-shadow:none}
+[data-theme=dark] .btn{background:#1f6f6c;border-color:var(--pur)}
+.hint{font:500 clamp(13px,1vw,17px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+.margin{background:linear-gradient(90deg,transparent calc(100% - 2px),rgba(200,60,60,.35) 0) ,repeating-linear-gradient(transparent 0 33px,rgba(70,110,190,.18) 33px 34px);border-radius:10px;padding:8px 12px 12px;min-height:240px;border:1.5px dashed var(--grid)}
+.mh{font:700 clamp(13px,1vw,16px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin-bottom:2px}
+.notes{font-family:'Aref Ruqaa','Caveat',cursive;color:var(--inkblue);font-size:clamp(19px,1.55vw,28px);line-height:34px}
+.nl{transform:rotate(-1.2deg);animation:write .8s ease-out both;white-space:normal}
+.nl[dir=ltr]{text-align:right;font-family:'Caveat','Aref Ruqaa',cursive;font-weight:700;font-size:1.12em}
+.nl sub{font-size:.65em}
+@keyframes write{from{clip-path:inset(0 0 0 100%);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+.predict{border:2.5px dashed var(--pur2);border-radius:12px;padding:10px 14px 12px;margin-top:14px;background:color-mix(in srgb,var(--paper) 70%,var(--tint))}
+.ph{font:800 clamp(16px,1.3vw,22px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--pur)}
+.pq{font-size:clamp(16px,1.3vw,23px);line-height:1.8;margin:2px 0 6px;font-weight:600}
+.opt{display:flex;align-items:center;gap:12px;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:clamp(16px,1.25vw,22px);line-height:1.6}
+.opt .box{flex:none;width:28px;height:28px;border:2.5px solid var(--pur);border-radius:6px;display:grid;place-items:center;font:800 20px Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:#fff;background:var(--paper)}
+.opt.sel .box{background:var(--pur)}.opt.sel .box::after{content:"✓"}
+[data-theme=dark] .opt.sel .box{color:#0b2423}
+.opt.right{background:rgba(43,147,72,.18)}.opt.right .box{background:var(--ok);border-color:var(--ok)}.opt.right .box::after{content:"✓";color:#fff}
+.opt.wrong{background:rgba(201,42,42,.14)}.opt.wrong .box{background:var(--bad);border-color:var(--bad)}.opt.wrong .box::after{content:"✗";color:#fff}
+.pfb{font:600 clamp(15px,1.15vw,20px)/1.8 Thmanyah,"IBM Plex Sans Arabic",sans-serif;margin-top:4px;min-height:1px}
+.flipwrap{margin-top:14px}
+.flip{perspective:1000px;cursor:pointer;outline:none;border-radius:12px}
+.fi{display:grid;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.ff{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:12px 14px;border:2px solid var(--pur);min-height:150px}
+.front{background:var(--paper2)}
+.back{transform:rotateY(180deg);background:var(--tint)}
+.fq{font-size:clamp(15px,1.15vw,20px);line-height:1.8;font-weight:600}
+.fh{margin-top:8px;font:800 clamp(14px,1.1vw,18px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--pur)}
+.fa{font-size:clamp(15px,1.15vw,20px);line-height:1.9}
+.fa .m{font-size:1.05em}
+#bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:10px;background:rgba(14,58,57,.96);color:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif;max-width:calc(100vw - 16px)}
+#bar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer;display:grid;place-items:center;flex:none}
+#bar button:active{background:rgba(255,255,255,.3)}#bar button:disabled{opacity:.3}
+#bar #aj{border-radius:999px;width:auto;padding:0 16px;font:800 16px Thmanyah,"IBM Plex Sans Arabic",sans-serif;background:var(--acc2);color:#fff;gap:6px}
+#pname{min-width:200px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+#pname .nm{font-weight:800;font-size:clamp(14px,1.2vw,18px)}
+#dots{display:flex;gap:7px}#dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}#dots i.on{background:var(--acc2);transform:scale(1.35)}
+.sep{width:1px;height:28px;background:rgba(255,255,255,.25)}
+#ajb{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);width:min(430px,94vw);max-height:min(60vh,460px);display:none;flex-direction:column;background:var(--paper);color:var(--ink);border:3px solid var(--acc2);border-radius:18px;box-shadow:0 12px 34px var(--shadow);z-index:25;overflow:hidden}
+#ajb.show{display:flex}
+.ajh{display:flex;align-items:center;gap:10px;background:var(--acc2);color:#fff;padding:8px 14px;font:800 18px Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.ajh button{margin-inline-start:auto;border:0;background:transparent;font-size:22px;cursor:pointer;color:#fff}
+#ajm{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:8px 12px;border-radius:14px;font-size:clamp(16px,1.2vw,19px);line-height:1.8;max-width:92%}
+.msg.aj{background:var(--tint);align-self:flex-start;border-top-right-radius:4px}.msg.me{background:rgba(58,152,152,.18);align-self:flex-end;border-top-left-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 6px}.chips button{font:600 14px Thmanyah,"IBM Plex Sans Arabic",sans-serif;border:1.5px solid var(--pur);background:transparent;color:var(--pur);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ajf{display:flex;gap:8px;padding:8px 10px;border-top:1.5px solid var(--grid)}
+.ajf input{flex:1;min-width:0;font:500 17px Thmanyah,"IBM Plex Sans Arabic",sans-serif;padding:9px 12px;border-radius:10px;border:2px solid var(--pur);background:var(--paper);color:var(--ink)}
+.ajf button{border:0;background:var(--acc2);color:#fff;font:800 16px Thmanyah,"IBM Plex Sans Arabic",sans-serif;border-radius:10px;padding:0 18px}
+.shake{animation:shk .5s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media(max-width:1050px){.cols{grid-template-columns:1fr 1fr}.col.margin{grid-column:1/-1}}
+@media(max-width:720px){.cols{grid-template-columns:1fr;padding:10px 14px 22px}#pname{min-width:110px}#pname .nm{font-size:13px}#bar{gap:6px;padding:6px 8px}#bar button{width:42px;height:42px}#bar #aj{padding:0 10px;font-size:14px}#dots{display:none}#badge{font-size:11px;padding:5px 12px}}
+
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex:none}
+#bar button .ic{width:22px;height:22px}
+#bar #aj .ic{width:18px;height:18px}
+.flip:focus-visible,.opt:focus-visible,#bar button:focus-visible,.btn:focus-visible,#dots i:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+input[type=range]:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:8px}
+#pbody{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+#pbody.end{-webkit-mask-image:none;mask-image:none}
+@media(max-width:720px){#bar #aj .ajt{display:none}#bar #aj{width:42px;padding:0}#bar .sep{display:none}#bar{bottom:10px}#stage{inset:46px 8px 76px 8px}.runhead{padding:8px 14px 6px}.runhead .sub{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.term i{display:inline-block;white-space:nowrap}
+#bar #aj{display:flex;align-items:center;justify-content:center}
+@media(max-width:720px){.col.fig{order:-1}}
+
+
+/* ===== هوية @Kalruwais7 بألوان كتاب الطالب =====
+   @@EDIT colours: غيّر --acc و--acc2 للون عناوين كتاب الطالب، و--cr خلفية فاتحة من نفس اللون، و--cd للبطاقات، و--bk حبر داكن من نفس اللون. لا تغيّر باقي التصميم. */
+:root{--cr:#DCEBE9;--bk:#0F2928;--acc:#1D7470;--acc2:#3A9898;--cd:#CBE2DF;--cd2:#EEF6F5;--bar:#4F6E6C;--line:rgba(15,41,40,.16)}
+[data-theme=dark]{--cr:#0F2928;--bk:#DCEBE9;--acc:#5FC2BB;--acc2:#3A9898;--cd:#183937;--cd2:#14312F;--bar:#9CC2BE;--line:rgba(220,235,233,.16)}
+:root{--paper:var(--cr);--paper2:var(--cd2);--ink:var(--bk);--pur:var(--acc);--pur2:var(--acc2);--tint:var(--cd);--grid:var(--line)}
+[data-theme=dark]{--paper:var(--cr);--paper2:var(--cd2);--ink:var(--bk);--pur:var(--acc);--pur2:var(--acc2);--tint:var(--cd);--grid:var(--line);--mute:#9CC2BE}
+body{background:var(--cr)}
+#badge{display:none}
+#stage{inset:0 0 84px 0}
+#paper{width:100%;border:0;border-radius:0;box-shadow:none;background:var(--cr)}
+#paper::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--bk) 18%,transparent) 1.2px,transparent 1.6px);background-size:34px 34px}
+#pbody,.runhead{position:relative}
+.runhead{border:0;padding:22px 40px 6px;align-items:center;font:500 clamp(13px,1vw,16px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;color:var(--bk)}
+.runhead>span:first-child{background:var(--bk);color:var(--cr);border-radius:60px;padding:4px 18px 6px;font-weight:700}
+.runhead .sub{opacity:.7}
+.runhead .pg{order:3;background:var(--bk);color:var(--cr);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px}
+.cols{gap:34px;padding:10px 40px 40px}
+h1{background:none;color:var(--bk);font:800 clamp(30px,2.9vw,54px)/1.45 Thmanyah,"IBM Plex Sans Arabic",sans-serif;margin:.15em 0 .35em;padding:0}
+h1 .r{color:var(--acc)}
+h1 small{color:var(--bk);opacity:.55;font-size:.36em;text-align:right;margin-top:.1em}
+h3{color:var(--bk);font:800 clamp(19px,1.5vw,26px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;border:0;padding:0}
+.kicker{display:inline-block;background:var(--bk);color:var(--cr);border-radius:60px;padding:3px 16px 5px;font:700 14px Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.col.text p,.col.text li{line-height:1.95}
+.term{color:var(--acc)}.term i{color:var(--bk);opacity:.6}
+.eqbox{border:3px solid var(--line);border-radius:26px;background:var(--cd);box-shadow:none;padding:12px 18px;margin:16px 0;color:var(--bk)}
+.fsvg{background:var(--cd2);border:3px solid var(--line);border-radius:26px}
+figure{margin:0 0 18px}
+figcaption{text-align:center;color:var(--bk);font-size:clamp(14px,1.05vw,18px);opacity:.9}
+figcaption b{color:var(--acc)}
+.col.fig::after{content:"";display:block;height:58px;margin-top:6px;color:var(--bk);opacity:.4;background:
+ linear-gradient(currentColor,currentColor) center 0/72% 3px no-repeat,
+ linear-gradient(currentColor,currentColor) 28% 3px/3px 40px no-repeat,
+ radial-gradient(circle,currentColor 6px,transparent 7px) calc(28% - 1px) 36px/16px 16px no-repeat,
+ linear-gradient(currentColor,currentColor) 70% 3px/3px 26px no-repeat,
+ radial-gradient(circle,currentColor 6px,transparent 7px) calc(70% + 1px) 22px/16px 16px no-repeat}
+.ctrl{background:var(--cd);border:3px solid var(--line);border-radius:26px;padding:14px 20px}
+.row .lb{font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif}.row output{color:var(--acc);font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+input[type=range]::-webkit-slider-runnable-track{background:color-mix(in srgb,var(--bk) 22%,transparent);height:6px}
+input[type=range]::-webkit-slider-thumb{background:var(--bk);border:4px solid var(--cd);box-shadow:none}
+.btn{background:var(--bk);color:var(--cr);border:0;border-radius:60px;box-shadow:none;padding:8px 32px 10px;font-family:Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--bk);border:3px solid var(--bk)}
+[data-theme=dark] .btn{background:var(--bk);color:var(--cr)}
+.col.margin{background:var(--cd2);border:3px solid var(--line);border-radius:26px;padding:14px 18px 18px;min-height:0}
+.mh{display:inline-flex;align-items:center;gap:6px;background:var(--bk);color:var(--cr);border-radius:60px;padding:3px 14px 5px;font:700 14px Thmanyah,"IBM Plex Sans Arabic",sans-serif;margin-bottom:10px}
+.notes{line-height:38px}
+.predict{border:3px solid var(--line);border-radius:26px;background:var(--cd);padding:16px 18px 14px;margin-top:18px}
+.ph{display:inline-flex;align-items:center;gap:8px;background:var(--bk);color:var(--cr);border-radius:60px;padding:4px 18px 6px;font:700 clamp(15px,1.15vw,19px) Thmanyah,"IBM Plex Sans Arabic",sans-serif;margin-bottom:8px}
+.opt{background:var(--cd2);border-radius:18px;margin:8px 0;padding:8px 12px}
+.opt .box{width:34px;height:34px;border-radius:50%;border:0;background:var(--bk);color:var(--cr);font:700 16px Thmanyah,"IBM Plex Sans Arabic",sans-serif}
+.opt .box:empty::before{content:attr(data-n)}
+.opt.sel .box{background:var(--acc)}
+.flipwrap{margin-top:16px}
+.ff{border:3px solid var(--line);border-radius:22px;min-height:130px}
+.front{background:var(--cd)}.back{background:var(--cr)}
+.fh{color:var(--acc)}
+#bar{background:var(--bk);color:var(--cr);box-shadow:none;bottom:14px}
+#bar button{background:color-mix(in srgb,var(--cr) 14%,transparent);color:var(--cr)}
+#bar #aj{background:var(--acc2);color:#fff}
+#dots i{background:color-mix(in srgb,var(--cr) 30%,transparent)}
+#ajb{border-color:var(--acc2);border-radius:26px}
+#handle{position:fixed;left:0;bottom:36px;z-index:21;display:flex;align-items:center;direction:ltr;font:500 15px Sora,sans-serif;letter-spacing:1px;color:var(--bk);pointer-events:none}
+#handle i{width:60px;height:3px;background:currentColor;opacity:.45}#handle b{width:12px;height:12px;border-radius:50%;background:var(--acc);margin-right:10px}#handle span{opacity:.85}
+@media(max-width:1100px){#handle{display:none}}
+@media(max-width:720px){#stage{inset:0 0 76px 0}.cols{padding:8px 16px 26px}.runhead{padding:14px 16px 4px}h1{margin-inline-start:0;padding-inline-start:0}}
+.opt.sel .box::before,.opt.right .box::before,.opt.wrong .box::before{content:none}
+@media(max-width:720px){.col.text{display:contents}.col.text>h1{order:-2}.col.fig{order:-1}.cols{row-gap:12px}}
+</style>
+</head>
+<body>
+<!-- @@EDIT badge: المادة والصف والدرس --><div id="badge">فيزياء الصف الثاني عشر · الدرس ٣-١ · الكتاب الحي</div>
+<div id="stage"><div id="paper"><div id="pbody"></div></div></div>
+<div id="ajb" role="dialog" aria-label="مساعد الكتاب">
+ <div class="ajh"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg> مساعد الكتاب</span><span style="font:500 13px Thmanyah">اسألني عن الصفحة</span><button id="ajx" aria-label="إغلاق">✕</button></div>
+ <div id="ajm"></div>
+ <div class="chips"><button data-q="اشرح لي الشكل الحالي">اشرح لي الشكل</button><button data-q="ماذا تعني الأرقام الحية؟">ماذا تعني الأرقام؟</button></div>
+ <form class="ajf" id="ajf"><input id="aji" placeholder="اسأل عن الدرس…" autocomplete="off"><button type="submit">أرسل</button></form>
+</div>
+<div id="handle"><i></i><b></b><span>@Kalruwais7</span></div>
+<div id="bar">
+ <button id="prev" aria-label="الصفحة السابقة">→</button>
+ <div id="pname"><div class="nm"></div><div id="dots"></div></div>
+ <button id="next" aria-label="الصفحة التالية">←</button>
+ <i class="sep"></i>
+ <button id="night" aria-label="الوضع الليلي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ <button id="snd" aria-label="الصوت" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+ <button id="aj" aria-label="مساعد الكتاب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="ajt">مساعد الكتاب</span></button>
+</div>
+
+<script>
+const IC={"moon": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/></svg>", "sun": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg>", "vol": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 5 6 9H2v6h4l5 4V5z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14\"/></svg>", "mute": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 5 6 9H2v6h4l5 4V5z\"/><path d=\"m22 9-6 6M16 9l6 6\"/></svg>", "bolt": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2 3 14h9l-1 8 10-12h-9l1-8z\"/></svg>", "pen": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/></svg>", "tap": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 11V5a2 2 0 0 1 4 0v6\"/><path d=\"M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 14a2 2 0 0 1 3.2-2.4L9 13\"/></svg>"};
+
+'use strict';
+/* ========== أدوات عامة ========== */
+const NS='http://www.w3.org/2000/svg';
+const AD='٠١٢٣٤٥٦٧٨٩';
+function ar(x,d=1){if(!isFinite(x))x=0;let s=Number(x).toFixed(d);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return s.replace(/\d/g,c=>AD[+c]).replace('.','٫').replace('-','−');}
+const n=(x,d=1)=>'<bdi dir="ltr">'+ar(x,d)+'</bdi>';
+const $=(s,r=document)=>r.querySelector(s);
+const hh=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in (a||{})){const v=a[k];if(typeof v==='string'&&v.indexOf('var(')>=0)e.style.setProperty(k,v);else e.setAttribute(k,v);}if(p)p.appendChild(e);return e;}
+function T(p,x,y,txt,a){const e=S('text',Object.assign({x,y,'text-anchor':'middle'},a||{}),p);e.textContent=txt;return e;}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rad=d=>d*Math.PI/180;
+const CK='#e8590c',CP='#1c7ed6',CM='#2b9348',CU='#d6336c';
+const L=s=>({s,d:'ltr'}),R=s=>({s,d:'rtl'});
+const J=' ج';
+/* صوت */
+let AC=null,soundOn=true;
+/* أصوات الأزرار مولّدة بالكود (لا ملفات خارجية) */
+function sfx(kind){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,out=AC.createGain();out.connect(AC.destination);
+ const tone=(f1,f2,d,v,type,st)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t+(st||0));o.frequency.exponentialRampToValueAtTime(f2,t+(st||0)+d);g.gain.setValueAtTime(0.0001,t+(st||0));g.gain.exponentialRampToValueAtTime(v,t+(st||0)+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+(st||0)+d);o.connect(g);g.connect(out);o.start(t+(st||0));o.stop(t+(st||0)+d+.02);};
+ const noise=(d,v,f1,f2,q)=>{const b=AC.createBuffer(1,Math.ceil(AC.sampleRate*d),AC.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const src=AC.createBufferSource();src.buffer=b;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.Q.value=q||1.2;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.3);g.gain.exponentialRampToValueAtTime(0.0001,t+d);src.connect(fl);fl.connect(g);g.connect(out);src.start(t);};
+ ({tick:()=>tone(1800,1200,.05,.18,'triangle'),page:()=>noise(.32,.35,2500,700,.8),launch:()=>noise(.5,.3,400,2600,1.5),hit:()=>tone(140,60,.22,.5,'sine'),ok:()=>{tone(880,880,.18,.22,'sine');tone(1320,1320,.32,.2,'sine',.1);},no:()=>tone(200,120,.28,.3,'triangle')}[kind]||(()=>tone(1800,1200,.05,.18,'triangle')))();}catch(e){}}
+
+/* أعمدة الطاقة */
+function bars(svg,x,y,w,hg,items,gap){gap=gap==null?12:gap;const nn=items.length,bw=(w-gap*(nn-1))/nn,base=y+hg;const g=S('g',{},svg);
+ S('line',{x1:x-6,x2:x+w+6,y1:base,y2:base,class:'axis'},g);
+ const els=items.map((it,i)=>{const bx=x+i*(bw+gap);const r=S('rect',{x:bx,y:base,width:bw,height:0,rx:3},g);r.style.fill=it.col;const v=T(g,bx+bw/2,base-6,'',{class:'bv'});T(g,bx+bw/2,base+19,it.lab,{class:'bl'});return{r,v};});
+ return{set(vals,max,suf){suf=suf==null?J:suf;vals.forEach((val,i)=>{const k=clamp(val/Math.max(max,1e-9),0,1.02)*hg;els[i].r.setAttribute('y',base-k);els[i].r.setAttribute('height',k);els[i].v.setAttribute('y',base-k-6);els[i].v.textContent=ar(val,val<10?1:0)+suf;});}};}
+function arrowDefs(svg,id,col){const d=S('defs',{},svg);const m=S('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},d);S('path',{d:'M0 0L10 5L0 10z',fill:col},m);}
+function pchip(xs,ys){const nn=xs.length,hs=[],d=[],m=new Array(nn);for(let i=0;i<nn-1;i++){hs[i]=xs[i+1]-xs[i];d[i]=(ys[i+1]-ys[i])/hs[i];}
+ m[0]=d[0];m[nn-1]=d[nn-2];for(let i=1;i<nn-1;i++){if(d[i-1]*d[i]<=0)m[i]=0;else{const w1=2*hs[i]+hs[i-1],w2=hs[i]+2*hs[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);}}
+ return x=>{let i=0;while(i<nn-2&&x>xs[i+1])i++;const t=(x-xs[i])/hs[i],t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*hs[i]*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*hs[i]*m[i+1];};}
+
+/* ========== الوحدات الحيّة ==========
+   @@EDIT modules: وحدة لكل صفحة. اكتب وحدات جديدة لدرسك بنفس الواجهة (api.fig / api.slider / api.button / api.hint / api.ran) واحذف وحدات الفيزياء غير المستخدمة. */
+/* ١) الغلاف */
+function mCover(api){
+ const svg=api.fig(600,380,['الشكل:','الطاقة الكلية E لنظام معزول ثابتة؛ ما تفقده الطاقة الميكانيكية ME تكسبه الطاقة الداخلية U.']);
+ S('rect',{x:30,y:18,width:540,height:344,rx:18,fill:'none',stroke:'none'},svg);
+ T(svg,300,46,'نظام معزول',{class:'big'});
+ const b=bars(svg,90,70,420,236,[{lab:'ME',col:CK},{lab:'U',col:CU},{lab:'E',col:CM}],40);
+ let p=0;const sl=api.slider({label:'ما نسبة ME التي تحوّلت إلى U؟',min:0,max:100,step:1,value:0,unit:'٪',dec:0,onInput:v=>{p=v;render();api.ran();}});
+ function render(){b.set([100-p,p,100],100);}render();
+ return{notes:()=>[L('E = ME + U'),L(`${n(100-p,0)} + ${n(p,0)} = ${n(100,0)}${J}`),L(`ΔME = −${n(p,0)}${J}`),L(`ΔU = +${n(p,0)}${J}`),L(`ΔE = ΔME + ΔU = ${n(0,0)}`),R(p>0?'ما ضاع من ME ظهر في U!':'حرّك المنزلق وراقب')],
+  state:()=>`E=١٠٠ جول (افتراضي)، ME=${100-p}، U=${p}`,
+  explain:()=>`الطاقة الكلية E = ME + U تبقى ${ar(100,0)} جول مهما تحوّل منها؛ الآن ME = ${ar(100-p,0)} وU = ${ar(p,0)}.`};
+}
+/* ٢) الطاقة الميكانيكية الماكروسكوبية */
+function mBall(api){
+ const svg=api.fig(600,420,['الشكل:','كرة كتلتها ١ كجم تُقذف إلى أعلى؛ يتبادل العمودان KE وPE الطاقة والمجموع ME ثابت.']);
+ arrowDefs(svg,'arB','#1d4ea8');
+ const GY=385,PXM=17,BX=170;
+ for(let k=0;k<=20;k+=5){const y=GY-k*PXM;S('line',{x1:70,x2:84,y1:y,y2:y,class:'ink'},svg);T(svg,60,y+5,ar(k,0),{class:'tk','text-anchor':'end'});}
+ S('line',{x1:84,x2:84,y1:GY,y2:GY-20*PXM,class:'ink'},svg);T(svg,60,GY-20*PXM-14,'م',{class:'tk','text-anchor':'end'});
+ S('line',{x1:60,x2:270,y1:GY,y2:GY,class:'ground'},svg);
+ const apex=S('line',{class:'dash',x1:BX-50,x2:BX+50},svg);
+ const ball=S('circle',{r:15,cx:BX,fill:CK,stroke:'#7a2b00','stroke-width':2},svg),shine=S('circle',{r:4,fill:'#fff',opacity:.6},svg);
+ const va=S('line',{x1:BX+36,x2:BX+36,stroke:'#1d4ea8','stroke-width':3,'marker-end':'url(#arB)'},svg);
+ const bb=bars(svg,300,50,260,300,[{lab:'KE',col:CK},{lab:'PE',col:CP},{lab:'ME',col:CM}],20);
+ let t=0,run=false,v0=10;
+ const sl=api.slider({label:'السرعة الابتدائية v₀',min:2,max:20,step:.5,value:10,unit:'م/ث',onInput:x=>{v0=x;t=0;run=false;draw();}});
+ api.button('أطلق','',()=>{t=0;run=true;sfx('launch');});
+ const TT=()=>v0/5;
+ const st=()=>{const tt=Math.min(t,TT());const y=v0*tt-5*tt*tt,v=v0-10*tt;return{y,v,KE:.5*v*v,PE:10*y};};
+ function draw(){const s=st();const cy=GY-15-s.y*PXM;ball.setAttribute('cy',cy);shine.setAttribute('cx',BX-5);shine.setAttribute('cy',cy-5);
+  const hm=v0*v0/20,ay=GY-hm*PXM;apex.setAttribute('y1',ay);apex.setAttribute('y2',ay);
+  va.setAttribute('y1',cy);va.setAttribute('y2',cy-s.v*3.2);
+  bb.set([s.KE,s.PE,s.KE+s.PE],.5*v0*v0);}
+ draw();
+ return{tick(dt){if(run){t+=dt*.9;if(t>=TT()){t=TT();run=false;sfx('hit');api.ran();}draw();}},
+  notes(){const s=st();return[L(`m = ${n(1,0)} kg ، g = ${n(10,0)}`),L(`h = ${n(s.y)} م ، v = ${n(s.v)} م/ث`),L(`PE = mgh = ${n(s.PE)}${J}`),L(`KE = ½mv² = ${n(s.KE)}${J}`),L(`ME = KE + PE = ${n(s.KE+s.PE)}${J}`),R(run?'المجموع لا يتغيّر!':'أطلق الكرة وراقب المجموع')];},
+  state(){const s=st();return`v₀=${v0} م/ث، الارتفاع الحالي=${s.y.toFixed(1)} م، KE=${s.KE.toFixed(1)}، PE=${s.PE.toFixed(1)}، ME=${(.5*v0*v0).toFixed(1)} جول (m=١ كجم)`;},
+  explain(){const s=st();return`ME = KE + PE = ${ar(.5*v0*v0,1)} جول ثابتة طوال الحركة؛ الآن KE = ${ar(s.KE,1)} وPE = ${ar(s.PE,1)}.`;}};
+}
+/* ٣) الطاقة الداخلية */
+function mHeat(api){
+ const svg=api.fig(600,380,['الشكل:','جسيمات الجسم تهتزّ حول مواضعها؛ كلما ارتفعت درجة الحرارة زادت سرعة اهتزازها وازدادت الطاقة الداخلية U.']);
+ const C=6,Rw=4,SP=54,X0=60,Y0=112;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const P=[];for(let r=0;r<Rw;r++)for(let c=0;c<C;c++)P.push({bx:X0+c*SP,by:Y0+r*SP,p1:rnd()*6.28,p2:rnd()*6.28,f:.85+rnd()*.3});
+ const blk=S('rect',{x:28,y:68,width:C*SP+20,height:Rw*SP+44,rx:14,'fill-opacity':.15,stroke:'#888','stroke-width':2},svg);
+ T(svg,28+(C*SP+20)/2,58,'جسم (ساكن ككل)',{class:'tk'});
+ const links=[],dots=[];
+ for(let r=0;r<Rw;r++)for(let c=0;c<C;c++){const i=r*C+c;if(c<C-1)links.push([i,i+1,S('line',{stroke:'#999','stroke-width':2},svg)]);if(r<Rw-1)links.push([i,i+C,S('line',{stroke:'#999','stroke-width':2},svg)]);}
+ P.forEach(()=>dots.push(S('circle',{r:11,stroke:'#222','stroke-width':1.5},svg)));
+ const bb=bars(svg,410,70,170,230,[{lab:'KEμ',col:CK},{lab:'PEμ',col:CP},{lab:'U',col:CU}],12);
+ T(svg,495,340,'وحدات اعتباريّة',{class:'tk'});
+ const Aof=Tm=>1.5+9*Math.sqrt(Tm/100),Wof=Tm=>5+28*Tm/100;
+ function en(Tm,t){const A=Aof(Tm),W=Wof(Tm);let ke=0,pe=0;for(const p of P){const wx=W*p.f,wy=W*p.f*1.1;const x=A*Math.sin(wx*t+p.p1),y=A*Math.cos(wy*t+p.p2),vx=A*wx*Math.cos(wx*t+p.p1),vy=-A*wy*Math.sin(wy*t+p.p2);ke+=.5*(vx*vx+vy*vy);pe+=.5*(wx*wx*x*x+wy*wy*y*y);}return[ke,pe];}
+ const ref=en(100,0),cal=100/(ref[0]+ref[1]);
+ let Tm=20,tt=0,kd=0,pd=0,ranT=null;
+ api.slider({label:'درجة الحرارة',min:0,max:100,step:1,value:20,unit:'°س',dec:0,onInput:v=>{Tm=v;clearTimeout(ranT);ranT=setTimeout(()=>api.ran(),1200);}});
+ function draw(dt){tt+=dt;const A=Aof(Tm),W=Wof(Tm);const pos=P.map(p=>({x:p.bx+A*Math.sin(W*p.f*tt+p.p1),y:p.by+A*Math.cos(W*p.f*1.1*tt+p.p2)}));
+  links.forEach(([a,b,l])=>{l.setAttribute('x1',pos[a].x);l.setAttribute('y1',pos[a].y);l.setAttribute('x2',pos[b].x);l.setAttribute('y2',pos[b].y);});
+  const hue=215-Tm*2.1,col=`hsl(${hue} 80% 55%)`;dots.forEach((d,i)=>{d.setAttribute('cx',pos[i].x);d.setAttribute('cy',pos[i].y);d.style.fill=col;});blk.style.fill=col;
+  const e=en(Tm,tt);kd+=(e[0]*cal-kd)*.15;pd+=(e[1]*cal-pd)*.15;bb.set([kd,pd,kd+pd],100,'');}
+ draw(0);
+ return{tick:draw,notes:()=>[L(`T = ${n(Tm,0)} °C`),L(`KE<sub>μ</sub> = ${n(kd,0)}`),L(`PE<sub>μ</sub> = ${n(pd,0)}`),L(`U = KE<sub>μ</sub> + PE<sub>μ</sub> = ${n(kd+pd,0)}`),R(Tm>60?'سخن أكثر ← اهتزاز أسرع ← U أكبر':'ارفع الحرارة وراقب U')],
+  state:()=>`درجة الحرارة=${Tm}°س، KEμ≈${kd.toFixed(0)}، PEμ≈${pd.toFixed(0)}، U≈${(kd+pd).toFixed(0)} وحدة اعتباريّة`,
+  explain:()=>`عند ${ar(Tm,0)}°س تهتزّ الجسيمات بسرعة أكبر فتزداد U؛ والجسم نفسه ساكن ككل، فلا علاقة لـU بحركته.`};
+}
+/* ٤) حفظ الطاقة الكلية: صندوق يتوقف بالاحتكاك */
+function mFric(api){
+ const svg=api.fig(600,420,['الشكل:','صندوق ينزلق على أرض خشنة حتى يتوقف: KE تتحول إلى طاقة داخلية U (الصندوق والأرض يسخنان) والمجموع E ثابت.']);
+ const GY=330,X0=60,m=2;
+ const heat=S('rect',{x:X0,y:GY,width:0,height:14,fill:CU,opacity:0},svg);
+ S('rect',{x:30,y:GY,width:540,height:14,fill:'none',stroke:'#7a5a2a','stroke-width':2},svg);
+ for(let x=34;x<570;x+=18)S('line',{x1:x,x2:x-9,y1:GY+14,y2:GY+26,stroke:'#7a5a2a','stroke-width':1.5},svg);
+ const box=S('rect',{width:60,height:44,rx:4,stroke:'#4a2f10','stroke-width':2.5},svg);
+ const lab=T(svg,0,0,'٢ كجم',{class:'tk'});
+ const waves=[0,1,2].map(i=>S('path',{fill:'none',stroke:CU,'stroke-width':3,'stroke-linecap':'round',opacity:0},svg));
+ const bb=bars(svg,330,34,250,150,[{lab:'KE',col:CK},{lab:'ΔU',col:CU},{lab:'E',col:CM}],20);
+ let v0=5,f=4,t=0,run=false;
+ api.slider({label:'السرعة الابتدائية v₀',min:2,max:6,step:.5,value:5,unit:'م/ث',onInput:v=>{v0=v;reset();}});
+ api.slider({label:'قوة الاحتكاك f',min:2,max:8,step:.5,value:4,unit:'ن',onInput:v=>{f=v;reset();}});
+ api.button('أطلق','',()=>{reset();run=true;sfx('launch');});
+ function reset(){t=0;run=false;draw();}
+ const calc=()=>{const a=f/m,Tt=v0/a,d=v0*v0/(2*a);const tc=Math.min(t,Tt);const s=v0*tc-.5*a*tc*tc,v=v0-a*tc;const KE0=.5*m*v0*v0,KE=.5*m*v*v;return{a,Tt,d,s,v,KE0,KE,dU:KE0-KE,sc:Math.min(40,400/d)};};
+ function draw(){const c=calc();const x=X0+c.s*c.sc,fr=c.KE0>0?c.dU/c.KE0:0;box.setAttribute('x',x);box.setAttribute('y',GY-44);
+  box.style.fill=`rgb(${201+(224-201)*fr},${163-(163-49)*fr},${107-(107-49)*fr})`;lab.setAttribute('x',x+30);lab.setAttribute('y',GY-18);
+  heat.setAttribute('width',Math.max(0,x+60-X0));heat.setAttribute('opacity',.75*fr);
+  waves.forEach((w,i)=>{const wx=x+14+i*16;w.setAttribute('d',`M${wx} ${GY-52} q6 -10 0 -20 q-6 -10 0 -20`);w.setAttribute('opacity',fr*.9);});
+  bb.set([c.KE,c.dU,c.KE0],c.KE0);}
+ draw();
+ return{tick(dt){if(run){t+=dt*.8;const c=calc();if(t>=c.Tt){t=c.Tt;run=false;sfx('hit');api.ran();}draw();}},
+  notes(){const c=calc();return[L(`KE<sub>0</sub> = ½mv² = ½(${n(m,0)})(${n(v0*v0)}) = ${n(c.KE0)}${J}`),L(`ΔME = KE − KE<sub>0</sub> = ${n(c.KE-c.KE0)}${J}`),L(`ΔU = +${n(c.dU)}${J}`),L(`ΔE = ΔME + ΔU = ${n(c.KE-c.KE0+c.dU,0)}`),R(run?'الصندوق والأرض يسخنان…':'أطلق الصندوق وراقب حرارته')];},
+  state(){const c=calc();return`m=٢ كجم، v₀=${v0} م/ث، f=${f} نيوتن، KE₀=${c.KE0.toFixed(1)} جول، KE الآن=${c.KE.toFixed(1)}، ΔU=${c.dU.toFixed(1)}`;},
+  explain(){const c=calc();return`الاحتكاك حوّل كل KE₀ = ${ar(c.KE0,1)} جول إلى طاقة داخلية ΔU؛ لذلك الصندوق والأرض يسخنان والمجموع E ثابت.`;}};
+}
+/* ٥) البندول */
+function mPend(api){
+ const svg=api.fig(600,300,['الشكل (٤١):','بندول بسيط: اسحب الكرة بإصبعك لزاوية θm ثم أفلتها.']);
+ const svg2=api.fig(600,240,['الشكل (٤٢):','تغيّر KE وPE وME بدلالة الزاوية θ؛ النقاط تمشي على المنحنيات مع حركة البندول.']);
+ const PX=300,PY=28,SC=100,g=10;
+ S('line',{x1:200,x2:400,y1:PY-6,y2:PY-6,class:'ground'},svg);for(let x=204;x<400;x+=14)S('line',{x1:x,x2:x-8,y1:PY-6,y2:PY-16,class:'ink'},svg);
+ const arc=S('path',{class:'dash'},svg),ref=S('line',{class:'dash',x1:PX,x2:PX},svg);
+ const lvl1=S('line',{class:'dash'},svg),lvl2=S('line',{class:'dash'},svg),dim=S('line',{stroke:CM,'stroke-width':3},svg),hl=T(svg,0,0,'h',{class:'bl'});
+ const str=S('line',{x1:PX,y1:PY,stroke:'#444','stroke-width':2.5},svg),bob=S('circle',{fill:CK,stroke:'#7a2b00','stroke-width':2.5},svg);
+ const hit=S('circle',{r:40,fill:'transparent'},svg);hit.style.cursor='grab';hit.style.touchAction='none';
+ S('circle',{cx:PX,cy:PY,r:5,fill:'#444'},svg);
+ const thT=T(svg,60,40,'',{class:'bl'});
+ /* الرسم البياني */
+ const GX=a=>310+a*3.25,GB=200,GT=24;
+ S('line',{x1:40,x2:580,y1:GB,y2:GB,class:'axis'},svg2);S('line',{x1:310,x2:310,y1:GB,y2:GT-6,class:'ink'},svg2);
+ [-60,-30,0,30,60].forEach(a=>{S('line',{x1:GX(a),x2:GX(a),y1:GB,y2:GB+6,class:'ink'},svg2);T(svg2,GX(a),GB+22,ar(a,0),{class:'tk'});});
+ T(svg2,574,GB+36,'θ (°)',{class:'tk','text-anchor':'end'});T(svg2,300,16,'E (ج)',{class:'tk','text-anchor':'end'});
+ const pPE=S('path',{fill:'none',stroke:CP,'stroke-width':3.5},svg2),pKE=S('path',{fill:'none',stroke:CK,'stroke-width':3.5},svg2),pME=S('line',{stroke:CM,'stroke-width':3.5},svg2);
+ const dPE=S('circle',{r:7,fill:CP,stroke:'#fff','stroke-width':2},svg2),dKE=S('circle',{r:7,fill:CK,stroke:'#fff','stroke-width':2},svg2),dME=S('circle',{r:7,fill:CM,stroke:'#fff','stroke-width':2},svg2);
+ const lPE=T(svg2,GX(80)-6,GT+20,'PE',{fill:CP,'text-anchor':'end'}),lKE=T(svg2,GX(0)+10,GT+4,'KE',{fill:CK,'text-anchor':'start'}),lME=T(svg2,GX(-80)+6,0,'ME',{fill:CM,'text-anchor':'start'});
+ [lPE,lKE,lME].forEach((e,i)=>e.style.fill=[CP,CK,CM][i]);
+ let Lm=1,mm=1,thm=60,sgn=1,th=rad(60),w=0,mode='hold',crossed=false;
+ const ME0=()=>mm*g*Lm*(1-Math.cos(rad(thm)));
+ const sT=api.slider({label:'زاوية السحب θm',min:10,max:80,step:1,value:60,unit:'°',dec:0,onInput:v=>{thm=v;hold();}});
+ const sL=api.slider({label:'طول الخيط L',min:.5,max:2,step:.1,value:1,unit:'م',onInput:v=>{Lm=v;hold();}});
+ const sM=api.slider({label:'الكتلة m',min:1,max:3,step:.5,value:1,unit:'كجم',onInput:v=>{mm=v;hold();}});
+ api.button('أفلت','',()=>release());api.button('أعد','ghost',()=>hold());
+ function hold(){mode='hold';th=sgn*rad(thm);w=0;crossed=false;graph();draw();}
+ function release(){if(mode==='swing')return;mode='swing';w=0;crossed=false;sfx('launch');}
+ function graph(){const ymax=mm*g*Lm*.9,Y=e=>GB-clamp(e/ymax,0,1.05)*(GB-GT);let d='';for(let a=-80;a<=80;a+=2){const e=mm*g*Lm*(1-Math.cos(rad(a)));d+=(a===-80?'M':'L')+GX(a)+' '+Y(e);}pPE.setAttribute('d',d);
+  const me=ME0();let k='';for(let a=-thm;a<=thm+.01;a+=1){const e=me-mm*g*Lm*(1-Math.cos(rad(a)));k+=(a===-thm?'M':'L')+GX(a)+' '+Y(Math.max(0,e));}pKE.setAttribute('d',k);
+  pME.setAttribute('x1',GX(-thm));pME.setAttribute('x2',GX(thm));pME.setAttribute('y1',Y(me));pME.setAttribute('y2',Y(me));lME.setAttribute('y',Y(me)-8);graph.Y=Y;}
+ function draw(){const R=Lm*SC,bx=PX+R*Math.sin(th),by=PY+R*Math.cos(th);str.setAttribute('x2',bx);str.setAttribute('y2',by);bob.setAttribute('cx',bx);bob.setAttribute('cy',by);bob.setAttribute('r',10+6*Math.sqrt(mm));hit.setAttribute('cx',bx);hit.setAttribute('cy',by);
+  const a1=rad(thm);arc.setAttribute('d',`M${PX-R*Math.sin(a1)} ${PY+R*Math.cos(a1)} A${R} ${R} 0 0 0 ${PX+R*Math.sin(a1)} ${PY+R*Math.cos(a1)}`);ref.setAttribute('y1',PY);ref.setAttribute('y2',PY+R+24);
+  const yLow=PY+R,yS=PY+R*Math.cos(a1),xd=PX+sgn*(R*Math.sin(a1)+36);
+  lvl1.setAttribute('x1',PX);lvl1.setAttribute('x2',xd+sgn*8);lvl1.setAttribute('y1',yLow);lvl1.setAttribute('y2',yLow);lvl2.setAttribute('x1',PX+sgn*R*Math.sin(a1));lvl2.setAttribute('x2',xd+sgn*8);lvl2.setAttribute('y1',yS);lvl2.setAttribute('y2',yS);
+  dim.setAttribute('x1',xd);dim.setAttribute('x2',xd);dim.setAttribute('y1',yS);dim.setAttribute('y2',yLow);hl.setAttribute('x',xd+sgn*16);hl.setAttribute('y',(yS+yLow)/2+5);
+  thT.textContent='θ = '+ar(th*180/Math.PI,0)+'°';
+  const deg=th*180/Math.PI,pe=mm*g*Lm*(1-Math.cos(th)),ke=.5*mm*Lm*Lm*w*w,me=ME0(),Y=graph.Y;
+  dPE.setAttribute('cx',GX(deg));dPE.setAttribute('cy',Y(pe));dKE.setAttribute('cx',GX(deg));dKE.setAttribute('cy',Y(ke));dME.setAttribute('cx',GX(deg));dME.setAttribute('cy',Y(me));}
+ /* السحب */
+ let drag=false;const pt=e=>{const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*300/r.height};};
+ function setPt(e){const p=pt(e);let a=Math.atan2(p.x-PX,p.y-PY)*180/Math.PI;a=clamp(a,-80,80);if(Math.abs(a)<10)a=a<0?-10:10;sgn=a<0?-1:1;thm=Math.round(Math.abs(a));sT.set(thm);mode='hold';th=sgn*rad(thm);w=0;graph();draw();}
+ hit.addEventListener('pointerdown',e=>{drag=true;mode='hold';try{hit.setPointerCapture(e.pointerId);}catch(_){}hit.style.cursor='grabbing';setPt(e);e.preventDefault();});
+ hit.addEventListener('pointermove',e=>{if(drag)setPt(e);});
+ const up=()=>{if(!drag)return;drag=false;hit.style.cursor='grab';release();};hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);
+ graph();draw();
+ return{tick(dt){if(mode==='swing'){let rem=Math.min(dt,.05);while(rem>0){const d=Math.min(rem,.002);rem-=d;const a=-g/Lm*Math.sin(th);const nt=th+w*d+.5*a*d*d;const a2=-g/Lm*Math.sin(nt);w+=.5*(a+a2)*d;if(th*nt<0&&!crossed){crossed=true;api.ran();}th=nt;}draw();}},
+  notes(){const hm=Lm*(1-Math.cos(rad(thm))),pem=mm*g*hm;const deg=th*180/Math.PI,pe=mm*g*Lm*(1-Math.cos(th)),ke=.5*mm*Lm*Lm*w*w;
+   return[L(`h = L(1 − cos θ<sub>m</sub>) = ${n(hm,2)} م`),L(`PE<sub>g</sub> = mgL(1 − cos θ<sub>m</sub>) = ${n(pem)}${J}`),L(`عند الأسفل: v = √(2gh) = ${n(Math.sqrt(2*g*hm))} م/ث`),L(`الآن θ = ${n(Math.abs(deg),0)}° : KE = ${n(ke)} ، PE = ${n(pe)}`),L(`KE + PE = ${n(ke+pe)}${J}`),R(mode==='swing'?'المجموع ثابت أثناء التأرجح':'اسحب الكرة وأفلتها')];},
+  state(){const pe=mm*g*Lm*(1-Math.cos(th)),ke=.5*mm*Lm*Lm*w*w;return`L=${Lm} م، m=${mm} كجم، θm=${thm}°، الزاوية الآن=${(th*180/Math.PI).toFixed(0)}°، KE=${ke.toFixed(1)}، PE=${pe.toFixed(1)}، ME=${ME0().toFixed(1)} جول`;},
+  explain(){return`عند θm = ${ar(thm,0)}° تكون PE = ${ar(ME0(),1)} جول وKE = ٠؛ وكلما اقتربت الكرة من الأسفل تحوّلت PE إلى KE ويبقى المجموع ME ثابتًا.`;}};
+}
+/* ٦) مثال ١: كرة تسقط */
+function mDrop(api){
+ const svg=api.fig(600,420,['الشكل:','كرة تسقط من السكون من ارتفاع h؛ سرعتها لحظة الاصطدام v = √(2gh).']);
+ arrowDefs(svg,'arD','#1d4ea8');
+ const GY=390,PXM=50,BX=150;
+ for(let k=0;k<=6;k++){const y=GY-k*PXM;S('line',{x1:64,x2:78,y1:y,y2:y,class:'ink'},svg);T(svg,56,y+5,ar(k,0),{class:'tk','text-anchor':'end'});}
+ S('line',{x1:78,x2:78,y1:GY,y2:GY-6*PXM,class:'ink'},svg);T(svg,56,GY-6*PXM-14,'م',{class:'tk','text-anchor':'end'});
+ S('line',{x1:60,x2:280,y1:GY,y2:GY,class:'ground'},svg);
+ const dim=S('line',{stroke:CM,'stroke-width':3},svg),dl=T(svg,0,0,'',{class:'bl'});
+ const ball=S('ellipse',{rx:16,ry:16,cx:BX,fill:CK,stroke:'#7a2b00','stroke-width':2},svg);
+ const va=S('line',{x1:BX+38,x2:BX+38,stroke:'#1d4ea8','stroke-width':3,'marker-end':'url(#arD)',opacity:0},svg);
+ const bb=bars(svg,330,60,240,270,[{lab:'PE',col:CP},{lab:'KE',col:CK},{lab:'ME',col:CM}],20);
+ let h=2,m=1,t=0,run=false,done=false,sq=0;
+ api.slider({label:'الارتفاع h',min:.5,max:6,step:.1,value:2,unit:'م',onInput:v=>{h=v;reset();}});
+ api.slider({label:'الكتلة m',min:.5,max:5,step:.5,value:1,unit:'كجم',onInput:v=>{m=v;reset();}});
+ api.button('أطلق','',()=>{reset();run=true;sfx('launch');});
+ function reset(){t=0;run=false;done=false;sq=0;draw();}
+ const st=()=>{const T0=Math.sqrt(h/5),tc=Math.min(t,T0);const y=h-5*tc*tc,v=10*tc;return{y,v,PE:m*10*y,KE:.5*m*v*v,T0};};
+ function draw(){const s=st();const sc=sq>0?1-.35*Math.sin(Math.PI*(1-sq/.25)):1;ball.setAttribute('ry',16*sc);ball.setAttribute('rx',16/Math.sqrt(sc));ball.setAttribute('cy',GY-16*sc-s.y*PXM);
+  const top=GY-h*PXM;dim.setAttribute('x1',BX+60);dim.setAttribute('x2',BX+60);dim.setAttribute('y1',top);dim.setAttribute('y2',GY);dl.setAttribute('x',BX+88);dl.setAttribute('y',(top+GY)/2+5);dl.textContent='h = '+ar(h,1)+' م';
+  va.setAttribute('opacity',run?1:0);va.setAttribute('y1',GY-16-s.y*PXM);va.setAttribute('y2',GY-16-s.y*PXM+s.v*4);
+  bb.set([s.PE,s.KE,s.PE+s.KE],m*10*h);}
+ draw();
+ return{tick(dt){if(run){t+=dt;const s=st();if(t>=s.T0){t=s.T0;run=false;done=true;sq=.25;sfx('hit');api.ran();}draw();}else if(sq>0){sq=Math.max(0,sq-dt);draw();}},
+  notes(){const v=Math.sqrt(20*h),s=st();return[L('ME<sub>1</sub> = ME<sub>2</sub>'),L('mgh = ½mv²'),L('v = √(2gh)'),L(`= √(2 × ${n(10,0)} × ${n(h)})`),L(`= ${n(v)} م/ث${done?' ✓':''}`),R(run?`الآن v = ${ar(s.v,1)} م/ث`:'الكتلة m اختُصرت: لا تؤثر في v')];},
+  state(){const s=st();return`h=${h} م، m=${m} كجم، السرعة الآن=${s.v.toFixed(1)} م/ث، السرعة عند الاصطدام=${Math.sqrt(20*h).toFixed(1)} م/ث`;},
+  explain(){return`من حفظ الطاقة mgh = ½mv² نحصل v = √(2gh) = ${ar(Math.sqrt(20*h),1)} م/ث عند h = ${ar(h,1)} م، ولا تدخل الكتلة في الناتج.`;}};
+}
+/* ٧) مستوى مائل مع احتكاك */
+function mRamp(api){
+ const svg=api.fig(600,420,['الشكل:','صندوق ينزلق على مستوى مائل طوله AB = ٥ م؛ جزء من PE يتحول إلى U بسبب الاحتكاك فتنقص الطاقة الميكانيكية.']);
+ const Bx=530,By=360,AB=5,SC=70,m=1;
+ const tri=S('polygon',{fill:'#c9a36b','fill-opacity':.45,stroke:'#7a5a2a','stroke-width':2.5},svg);
+ S('line',{x1:30,x2:575,y1:By,y2:By,class:'ground'},svg);
+ const lA=T(svg,0,0,'A',{class:'bl'}),lB=T(svg,Bx+14,By-10,'B',{class:'bl'}),lAB=T(svg,0,0,'AB = ٥ م',{class:'tk'});
+ const box=S('g',{},svg),rect=S('rect',{x:-20,y:-14,width:40,height:28,rx:3,stroke:'#4a2f10','stroke-width':2.5},box);
+ const ang=S('path',{fill:'none',stroke:'#444','stroke-width':2},svg),angT=T(svg,0,0,'',{class:'tk'});
+ const bb=bars(svg,20,40,200,126,[{lab:'PE',col:CP},{lab:'KE',col:CK},{lab:'U',col:CU}],14);
+ let a=30,f=.1,t=0,run=false,done=false;
+ api.slider({label:'زاوية المستوى',min:15,max:60,step:1,value:30,unit:'°',dec:0,onInput:v=>{a=v;reset();}});
+ api.slider({label:'قوة الاحتكاك f',min:0,max:1.5,step:.1,value:.1,unit:'ن',onInput:v=>{f=v;reset();}});
+ api.button('أطلق','',()=>{reset();run=true;sfx('launch');});
+ function reset(){t=0;run=false;done=false;draw();}
+ const geo=()=>{const th=rad(a),c=Math.cos(th),s=Math.sin(th);return{th,c,s,Ax:Bx-AB*SC*c,Ay:By-AB*SC*s};};
+ const sim=()=>{const g=geo(),ac=(10*g.s-f)/m,T0=Math.sqrt(2*AB/ac),tc=Math.min(t,T0),s=.5*ac*tc*tc,v=ac*tc,PE0=m*10*AB*g.s;return{g,ac,T0,s,v,PE0,PE:m*10*(AB-s)*g.s,KE:.5*m*v*v,U:f*s,vB:Math.sqrt(2*ac*AB)};};
+ function draw(){const q=sim(),g=q.g;tri.setAttribute('points',`${g.Ax},${g.Ay} ${Bx},${By} ${g.Ax},${By}`);lA.setAttribute('x',g.Ax-14);lA.setAttribute('y',g.Ay-6);lAB.setAttribute('x',(g.Ax+Bx)/2+14*g.s+20);lAB.setAttribute('y',(g.Ay+By)/2-14*g.c-6);
+  const px=g.Ax+q.s*SC*g.c+14*g.s,py=g.Ay+q.s*SC*g.s-14*g.c;box.setAttribute('transform',`translate(${px},${py}) rotate(${a})`);
+  const fr=f>0?clamp(q.U/(f*AB),0,1):0;rect.style.fill=`rgb(${230-(230-224)*fr},${190-(190-49)*fr},${110-(110-49)*fr})`;
+  const rr=46;ang.setAttribute('d',`M${Bx-rr} ${By} A${rr} ${rr} 0 0 1 ${Bx-rr*g.c} ${By-rr*g.s}`);angT.setAttribute('x',Bx-70);angT.setAttribute('y',By-8);angT.textContent=ar(a,0)+'°';
+  bb.set([q.PE,q.KE,q.U],Math.max(q.PE0,1));}
+ draw();
+ return{tick(dt){if(run){t+=dt*.7;const q=sim();if(t>=q.T0){t=q.T0;run=false;done=true;sfx('hit');api.ran();}draw();}},
+  notes(){const q=sim(),KEB=q.PE0-f*AB,dME=KEB-q.PE0;return[L(`PE<sub>lost</sub> = mg·AB·sin ${n(a,0)}° = ${n(q.PE0)}${J}`),L(`KE<sub>B</sub> = ½mv² = ½(${n(m,0)})(${n(q.vB*q.vB)}) = ${n(KEB)}${J}`),L(`ΔME = KE<sub>B</sub> − PE<sub>lost</sub> = ${n(dME)}${J}`),L(`f = −ΔME / d = ${n(-dME)} / ${n(AB,0)} = ${n(-dME/AB)} ن`),L(`الآن: PE ${n(q.PE)} + KE ${n(q.KE)} + U ${n(q.U)} = ${n(q.PE+q.KE+q.U)}`)];},
+  state(){const q=sim();return`m=١ كجم، AB=٥ م، الزاوية=${a}°، f=${f} نيوتن، PE المفقودة=${q.PE0.toFixed(1)} جول، v عند B=${q.vB.toFixed(1)} م/ث`;},
+  explain(){const q=sim();return`ΔME = −ΔU = −f·d = −${ar(f*AB,1)} جول؛ فالطاقة الميكانيكية عند B أقل من PE المفقودة بمقدار الطاقة الداخلية التي نتجت عن الاحتكاك.`;}};
+}
+/* ٨) الأفعوانية */
+function mCoaster(api){
+ const svg=api.fig(600,440,['الشكل:','سكة أفعوانية بست نقاط: اسحب النقاط لتغيير التلال؛ العربة (١ كجم) تتحرك بحفظ الطاقة الميكانيكية.']);
+ const GY=420,PX=30,X0=40,DX=104,N=520;
+ let hs=[8,4.5,7,2.5,6,1.5];
+ const path=S('path',{fill:'none',stroke:'#1d7470','stroke-width':6,'stroke-linecap':'round'},svg);
+ const sup=S('g',{opacity:.35},svg);
+ const car=S('g',{},svg);S('rect',{x:-16,y:-22,width:32,height:15,rx:4,fill:CK,stroke:'#7a2b00','stroke-width':2},car);S('circle',{cx:-9,cy:-6,r:5,fill:'#333'},car);S('circle',{cx:9,cy:-6,r:5,fill:'#333'},car);
+ const rows=['KE','PE','ME'],cols=[CK,CP,CM],br=[],bt=[];
+ rows.forEach((r,i)=>{T(svg,52,24+i*22,r,{class:'bl','text-anchor':'end'});const rc=S('rect',{x:60,y:11+i*22,height:16,width:0,rx:3},svg);rc.style.fill=cols[i];br.push(rc);bt.push(T(svg,0,24+i*22,'',{class:'bv','text-anchor':'start'}));});
+ const msg=T(svg,300,100,'',{class:'big','text-anchor':'middle'});msg.style.fontSize='28px';
+ const hs_=[],hlab=[];
+ for(let i=0;i<6;i++){const g=S('g',{},svg);const hit=S('circle',{r:28,fill:'transparent'},g);hit.style.cursor='ns-resize';hit.style.touchAction='none';const c=S('circle',{r:15,fill:'#fff',stroke:'#1d7470','stroke-width':3.5},g);c.style.pointerEvents='none';const tn=T(g,0,5,ar(i+1,0),{class:'bl'});tn.style.fill='#1d7470';tn.style.pointerEvents='none';const tl=T(g,0,-24,'',{class:'tk'});tl.style.pointerEvents='none';hs_.push({g,hit,c});hlab.push(tl);
+  let dr=false;hit.addEventListener('pointerdown',e=>{dr=true;try{hit.setPointerCapture(e.pointerId);}catch(_){}mv(e);e.preventDefault();});hit.addEventListener('pointermove',e=>{if(dr)mv(e);});const up=()=>{dr=false;};hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);
+  function mv(e){const r=svg.getBoundingClientRect();const y=(e.clientY-r.top)*440/r.height;hs[i]=Math.round(clamp((GY-y)/PX,.5,10)*10)/10;rebuild();reset();}}
+ let Xp=[],Hm=[],Sm=[],Stot=0;
+ function rebuild(){const xs=hs.map((_,i)=>X0+i*DX),f=pchip(xs,hs);Xp=[];Hm=[];Sm=[0];for(let i=0;i<=N;i++){const x=X0+5*DX*i/N;Xp.push(x);Hm.push(f(x));if(i>0)Sm.push(Sm[i-1]+Math.hypot((x-Xp[i-1])/PX,Hm[i]-Hm[i-1]));}Stot=Sm[N];
+  path.setAttribute('d',Xp.map((x,i)=>(i?'L':'M')+x.toFixed(1)+' '+(GY-Hm[i]*PX).toFixed(1)).join(''));
+  sup.innerHTML='';for(let i=0;i<=N;i+=13)S('line',{x1:Xp[i],x2:Xp[i],y1:GY-Hm[i]*PX,y2:GY,stroke:'#3a9898','stroke-width':2},sup);
+  hs_.forEach((o,i)=>{const x=xs[i],y=GY-hs[i]*PX;o.g.setAttribute('transform',`translate(${x},${y})`);hlab[i].textContent=ar(hs[i],1)+' م';});}
+ const loc=s=>{let lo=0,hi=N;while(hi-lo>1){const mid=(lo+hi)>>1;if(Sm[mid]<=s)lo=mid;else hi=mid;}return lo;};
+ const hAt=s=>{const k=loc(s),u=(s-Sm[k])/(Sm[k+1]-Sm[k]);return Hm[k]+(Hm[k+1]-Hm[k])*u;};
+ let s=0,v=0,run=false,done=false,fail=false,vmax=0,E=80,launched=false;
+ api.button('أطلق العربة','',()=>{reset();run=true;launched=true;sfx('launch');});api.button('أعد','ghost',()=>reset());
+ api.hint('اسحب النقاط الست إلى أعلى أو أسفل لتغيير التلال.');
+ function reset(){s=0;v=0;run=false;done=false;fail=false;vmax=0;launched=false;E=10*hs[0];msg.textContent='';draw();}
+ function finish(ok){done=true;run=false;msg.textContent=ok?'وصلت العربة بسلام ✓':'ما كفّت الطاقة!';msg.style.fill=ok?'#2b9348':'#c92a2a';if(!ok){svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake');}sfx(ok?'ok':'no');api.ran();}
+ function draw(){const k=loc(s),u=(s-Sm[k])/(Sm[k+1]-Sm[k]);const x=Xp[k]+(Xp[k+1]-Xp[k])*u,h=Hm[k]+(Hm[k+1]-Hm[k])*u;const an=Math.atan2(-(Hm[k+1]-Hm[k])*PX,Xp[k+1]-Xp[k])*180/Math.PI;car.setAttribute('transform',`translate(${x},${GY-h*PX}) rotate(${an})`);
+  const ke=.5*v*v,pe=10*h,me=ke+pe;[ke,pe,me].forEach((val,i)=>{const w=clamp(val,0,100)*4.6;br[i].setAttribute('width',w);bt[i].setAttribute('x',66+w);bt[i].textContent=ar(val,0)+' ج';});}
+ rebuild();reset();
+ return{tick(dt){if(!run)return;let rem=Math.min(dt,.05);while(run&&rem>0){const d=Math.min(rem,.002);rem-=d;const k=loc(s),sl=(Hm[k+1]-Hm[k])/(Sm[k+1]-Sm[k]);const pv=v;let vr=v-10*sl*d;s+=vr*d;
+   if(s<=0){s=0;if(vr<0){v=0;if(!fail)fail=true;finish(false);break;}}
+   if(s>=Stot){s=Stot;v=vr;finish(true);break;}
+   const mag=Math.sqrt(2*Math.max(0,E-10*hAt(s)));v=vr>0?mag:vr<0?-mag:0;
+   if(pv>0&&vr<=0&&!fail){fail=true;msg.textContent='ما كفّت الطاقة!';msg.style.fill='#c92a2a';sfx('no');svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake');}
+   vmax=Math.max(vmax,Math.abs(v));}
+  draw();},
+  notes(){const h=hAt(s),ke=.5*v*v,pe=10*h;let hm=0;for(let i=1;i<hs.length;i++)hm=Math.max(hm,hs[i]);
+   const lines=[L(`ME = mgh<sub>1</sub> = ${n(1,0)}×${n(10,0)}×${n(hs[0])} = ${n(10*hs[0],0)}${J}`),L(`KE = ME − PE = ${n(10*hs[0],0)} − ${n(pe,0)} = ${n(Math.max(0,10*hs[0]-pe),0)}${J}`),L(`v = √(2KE/m) = ${n(Math.sqrt(2*Math.max(0,10*hs[0]-pe)))} م/ث`)];
+   if(launched||done){lines.push(L(`أعلى تل: ${n(hm)} م ، h<sub>1</sub> = ${n(hs[0])} م`));lines.push(R(hm>hs[0]?'التل أعلى من نقطة البداية ← لا تكفي الطاقة':'كل التلال أخفض من h₁ ← تعبر العربة'));}
+   else lines.push(R('أطلق العربة وراقب الأعمدة'));return lines;},
+  state(){const h=hAt(s);return`ارتفاعات النقاط الست=[${hs.map(x=>x.toFixed(1)).join('، ')}] م، ME=${(10*hs[0]).toFixed(0)} جول، ارتفاع العربة الآن=${h.toFixed(1)} م، v=${Math.abs(v).toFixed(1)} م/ث، ${done?(fail?'رجعت العربة (ما كفّت الطاقة)':'وصلت'):'لم تنتهِ الرحلة'}`;},
+  explain(){let hm=0;for(let i=1;i<hs.length;i++)hm=Math.max(hm,hs[i]);return`العربة تبدأ بطاقة ME = mgh₁ = ${ar(10*hs[0],0)} جول ولا تصعد إلى نقطة ارتفاعها أكبر من h₁ = ${ar(hs[0],1)} م؛ أعلى تل أمامها ${ar(hm,1)} م.`;}};
+}
+
+/* ========== محتوى الصفحات ==========
+   @@EDIT pages: نص الدرس كما في كتاب الطالب بالضبط. صفحة لكل فكرة رئيسية. */
+const eq=(...ls)=>`<div class="eqbox" dir="ltr">${ls.join('<br>')}</div>`;
+const PAGES=[
+{name:'الغلاف',title:'حفظ (بقاء) الطاقة',en:'Conservation of Energy',mod:mCover,
+ body:`<div class="kicker">الدرس ٣-١</div><h3>أهداف الدرس</h3><p>بعد دراسة هذا الدرس ستكون قادرًا على أن:</p><ul class="goals"><li>تتعرّف <span class="term">الطاقة الميكانيكية الماكروسكوبية<i>Macroscopic Mechanical Energy</i></span>، و<span class="term">الطاقة الداخلية<i>Internal Energy</i></span>، و<span class="term">الطاقة الكلية<i>Total Energy</i></span>.</li><li>تتعرّف قانون حفظ الطاقة الكلية في الأنظمة المعزولة.</li><li>تستنتج قانون حفظ الطاقة الميكانيكية.</li><li>تستنتج شغل قوى الاحتكاك في غياب حفظ الطاقة الميكانيكية.</li></ul>`,
+ eq:eq('E = ME + U'),
+ predict:{q:'في نظام معزول، ماذا يحدث للطاقة الكلية E مع الزمن؟',opts:['تتناقص تدريجيًا','تبقى ثابتة','تزداد تدريجيًا'],ok:1,why:'الطاقة الكلية لنظام معزول محفوظة؛ تتحول من شكل إلى آخر ولا تفنى.'},
+ flip:{q:'ما المقصود بالنظام المعزول؟',a:'نظام لا يتبادل طاقة مع ما حوله، فتبقى طاقته الكلية ثابتة: <span class="m">ΔE = 0</span>.'}},
+{name:'الطاقة الميكانيكية الماكروسكوبية',title:'الطاقة الميكانيكية الماكروسكوبية',en:'Macroscopic Mechanical Energy',mod:mBall,
+ body:`<p><span class="term">الطاقة الميكانيكية<i>Mechanical Energy</i></span> لجسم هي مجموع <span class="term">طاقة حركته<i>Kinetic Energy</i></span> <span class="m">KE</span> و<span class="term">طاقة وضعه<i>Potential Energy</i></span> <span class="m">PE</span>، وهي ترتبط بحركة الجسم ككل وبموضعه.</p><p>اقذف الكرة إلى أعلى بالسرعة التي تختارها، وراقب العمودين: ما تفقده KE تكسبه PE.</p>`,
+ eq:eq('ME = KE + PE','KE = ½ m v² &nbsp;&nbsp; PE = m g h'),
+ predict:{q:'أثناء صعود الكرة (بإهمال مقاومة الهواء)، ماذا يحدث لمجموع KE + PE؟',opts:['يزداد','يبقى ثابتًا','ينقص'],ok:1,why:'ما تفقده الكرة من KE تكسبه PE، فتبقى ME ثابتة.'},
+ flip:{q:'قُذفت الكرة (m = ١ كجم) بسرعة ١٠ م/ث. ما أقصى ارتفاع تصل إليه؟',a:'عند القمة KE = ٠ فتتحول الطاقة كلها إلى PE:<br><span class="m">½mv² = mgh</span><br><span class="m">h = v² / 2g = ١٠٠ / ٢٠ = ٥ م</span>'}},
+{name:'الطاقة الداخلية',title:'الطاقة الداخلية (الميكروسكوبية)',en:'Internal (Microscopic) Energy',mod:mHeat,
+ body:`<p><span class="term">الطاقة الداخلية<i>Internal Energy</i></span> <span class="m">U</span> هي مجموع <span class="term">الطاقة الحركية الميكروسكوبية<i>Microscopic Kinetic Energy</i></span> وطاقة الوضع الميكروسكوبية لجسيمات النظام.</p><p>هي ترتبط باهتزاز جسيمات الجسم من الداخل، لا بحركة الجسم ككل. ارفع درجة الحرارة وراقب الجسيمات.</p>`,
+ eq:eq('U = KE<sub>micro</sub> + PE<sub>micro</sub>'),
+ predict:{q:'عند تسخين الجسم، ماذا يحدث لطاقته الداخلية U؟',opts:['تقل','لا تتغير','تزداد'],ok:2,why:'الجسيمات تهتز أسرع، فتزداد طاقتها الحركية الميكروسكوبية وتزداد U.'},
+ flip:{q:'قطعة معدن ساكنة على الطاولة سخّنّاها. هل تغيّرت U؟ وهل تغيّرت ME؟',a:'نعم، زادت <span class="m">U</span> لأن جسيماتها تهتز أسرع. أما <span class="m">ME</span> فلم تتغير لأن القطعة ما زالت ساكنة في مكانها.'}},
+{name:'حفظ الطاقة الكلية',title:'حفظ الطاقة الكلية',en:'Conservation of Total Energy',mod:mFric,
+ body:`<p><span class="term">الطاقة الكلية<i>Total Energy</i></span> لنظام هي مجموع طاقته الميكانيكية وطاقته الداخلية.</p><p>الطاقة الكلية لنظام معزول محفوظة: لا تفنى ولا تُستحدث، وإنما تتحول من شكل إلى آخر. أطلق الصندوق وراقب تحول KE إلى طاقة داخلية.</p>`,
+ eq:eq('E = ME + U','ΔE = ΔME + ΔU = 0'),
+ predict:{q:'عندما يتوقف الصندوق بسبب الاحتكاك، ما مصير طاقته الحركية؟',opts:['اختفت','تحولت إلى طاقة داخلية (حرارة)','تحولت إلى طاقة وضع'],ok:1,why:'الصندوق والأرض يسخنان؛ أي أن KE تحولت إلى طاقة داخلية U والمجموع ثابت.'},
+ flip:{q:'صندوق طاقته الحركية ١٨ ج توقف بالاحتكاك. احسب ΔU.',a:'<span class="m">ΔE = ΔME + ΔU = 0</span><br>ΔME = ٠ − ١٨ = −١٨ ج<br><span class="m">ΔU = +١٨ ج</span>'}},
+{name:'حفظ الطاقة الميكانيكية',title:'حفظ الطاقة الميكانيكية في نظام معزول',en:'Conservation of Mechanical Energy',mod:mPend,
+ body:`<p>عندما لا تتغير الطاقة الداخلية (<span class="m">ΔU = 0</span>) يعني ذلك <span class="m">ΔME = 0</span>، أي أن الطاقة الميكانيكية ثابتة: <span class="m">KE + PE</span> = <bdi>ثابت</bdi>.</p><p>البندول البسيط: كتلة <span class="m">m</span> معلقة بخيط طوله <span class="m">L</span>. اسحبها بإصبعك إلى الزاوية <span class="m">θ<sub>m</sub></span> ثم أفلتها.</p>`,
+ eq:eq('h = L(1 − cos θ<sub>m</sub>)','PE<sub>g</sub> = mgL(1 − cos θ<sub>m</sub>)'),
+ predict:{q:'عند أدنى نقطة في مسار البندول، كيف تكون الطاقة؟',opts:['KE عظمى وPE تساوي صفرًا','PE عظمى وKE تساوي صفرًا','KE تساوي PE'],ok:0,why:'عند أدنى نقطة h = ٠ فتكون PE = ٠ وتتحول الطاقة كلها إلى KE.'},
+ flip:{q:'بندول L = ١ م، θm = ٦٠°، m = ١ كجم. احسب PE عند θm وسرعته عند أدنى نقطة.',a:'<span class="m">h = L(1 − cos θ<sub>m</sub>) = ١(١ − ٠٫٥) = ٠٫٥ م</span><br><span class="m">PE = mgh = ١×١٠×٠٫٥ = ٥ ج</span><br>عند الأسفل KE = ٥ ج ← <span class="m">v = √(2gh) = √١٠ ≈ ٣٫٢ م/ث</span>'}},
+{name:'مثال (١)',title:'مثال (١)',en:'Example 1',mod:mDrop,
+ body:`<p>كرة موجودة على ارتفاع ٢ م من سطح الأرض تسقط من السكون. احسب سرعتها لحظة اصطدامها بالأرض.</p><p>غيّر الارتفاع والكتلة ثم أطلق الكرة، وقارن السرعة التي تظهر مع قيمة القانون.</p>`,
+ eq:eq('mgh = ½ m v²','v = √(2gh)'),
+ predict:{q:'هل تعتمد سرعة الكرة لحظة الاصطدام على كتلتها؟',opts:['نعم، الأثقل أسرع','لا، لا تعتمد على الكتلة','نعم، الأخف أسرع'],ok:1,why:'الكتلة m تُختصر من طرفي المعادلة، فتبقى v = √(2gh).'},
+ flip:{q:'احسب سرعة الكرة لحظة الاصطدام (h = ٢ م).',a:'<b>المعطيات:</b> h = ٢ م، السرعة الابتدائية = ٠، g = ١٠<br><b>القانون:</b> <span class="m">ME<sub>1</sub> = ME<sub>2</sub></span> ← <span class="m">mgh = ½mv²</span><br><b>الحل:</b> <span class="m">v = √(2gh) = √(٢×١٠×٢) = √٤٠</span><br><b>النتيجة:</b> <span class="m">v ≈ ٦٫٣ م/ث</span>'}},
+{name:'عدم حفظ الطاقة الميكانيكية',title:'عدم حفظ الطاقة الميكانيكية في نظام غير معزول',en:'Non-conservation of Mechanical Energy',mod:mRamp,
+ body:`<p>عندما تعمل قوة احتكاك تتحول جزء من الطاقة الميكانيكية إلى طاقة داخلية: <span class="m">ΔME = −ΔU</span>. ومع قوة احتكاك ثابتة <span class="m">f</span> على مسافة <span class="m">d</span> يكون شغل الاحتكاك <span class="m">ΔME = −f·d</span>.</p><p><b>مثال (٢):</b> صندوق كتلته ١ كجم ينزلق من السكون على مستوى مائل بزاوية ٣٠° طوله AB = ٥ م، وسرعته عند B تساوي ٧ م/ث. احسب قوة الاحتكاك.</p>`,
+ eq:eq('ΔME = −ΔU','ΔME = −f · d'),
+ predict:{q:'مع وجود الاحتكاك، كيف تكون KE عند B مقارنةً بـ PE المفقودة؟',opts:['تساويها','أقل منها','أكبر منها'],ok:1,why:'الفرق بينهما ذهب إلى الطاقة الداخلية بسبب الاحتكاك.'},
+ flip:{q:'احسب قوة الاحتكاك في مثال (٢).',a:'PE المفقودة = <span class="m">mg·AB·sin٣٠° = ١×١٠×٥×٠٫٥ = ٢٥ ج</span><br>KE عند B = <span class="m">½×١×٤٩ = ٢٤٫٥ ج</span><br><span class="m">ΔME = ٢٤٫٥ − ٢٥ = −٠٫٥ ج</span><br><span class="m">f = −ΔME / d = ٠٫٥ / ٥ = ٠٫١ ن</span>'}},
+{name:'تطبيق: أفعوانية الطاقة',title:'تطبيق: أفعوانية الطاقة',en:'Application: Energy Roller Coaster',mod:mCoaster,
+ body:`<p>تنطلق العربة من السكون عند النقطة الأولى وتتحرك دون احتكاك، فتتحول طاقة وضعها إلى حركية وبالعكس مع بقاء الطاقة الميكانيكية ثابتة.</p><p>اسحب النقاط الست لتصمّم السكة. وإذا كان التل أعلى من طاقة العربة فإنها ترجع.</p>`,
+ eq:eq('mgh<sub>1</sub> = ½mv² + mgh'),
+ predict:{q:'إذا رفعت التل الثالث إلى أعلى من نقطة البداية، ماذا تتوقع؟',opts:['تعبر العربة التل بسرعة أكبر','ترجع العربة قبل قمة التل','تتوقف العربة على القمة وتبقى'],ok:1,why:'عند ارتفاع h₁ تصبح KE = ٠؛ ولا تستطيع العربة تجاوز نقطة أعلى من h₁ فترجع.'},
+ flip:{q:'عربة (١ كجم) انطلقت من السكون من ارتفاع ٨ م. ما سرعتها عند نقطة ارتفاعها ٣ م؟',a:'<span class="m">KE = mg(h<sub>1</sub> − h) = ١×١٠×(٨ − ٣) = ٥٠ ج</span><br><span class="m">v = √(2KE/m) = √١٠٠ = ١٠ م/ث</span>'}}
+];
+
+/* ========== بناء الصفحات ========== */
+/* @@EDIT runhead + page numbers: سطر رأس الصفحة وأرقام صفحات كتاب الطالب لكل صفحة بالترتيب */
+const RUNHEAD='الوحدة الأولى · الفصل الأول · الدرس ٣-١',BOOKPAGES=[34,35,36,37,43,38,39,40];
+const pages=[];let cur=0,busy=false;
+function buildPage(spec,idx){
+ const el=hh('section','page');
+ el.innerHTML=`<div class="runhead"><span>${RUNHEAD}</span><span class="sub">${spec.name}</span><span class="pg">${ar(BOOKPAGES[idx]||0,0)}</span></div>
+ <div class="cols"><div class="col text"><h1>${spec.title.replace(/(\S+)$/,'<span class="r">$1</span>')}<small>${spec.en}</small></h1>${spec.body}${spec.eq}</div><div class="col fig"></div><div class="col margin"><div class="mh">${IC.pen} هامش الصفحة</div><div class="notes"></div><div class="flipwrap"></div></div></div>`;
+ const textCol=$('.text',el),figCol=$('.fig',el),notesEl=$('.notes',el);
+ const ctrl=hh('div','ctrl');figCol.append(ctrl);let btns=null;
+ /* توقّع */
+ const pd=spec.predict;let chosen=-1,revealed=false;
+ const pe=hh('div','predict');pe.innerHTML=`<div class="ph">${IC.pen} توقّع قبل أن تجرّب</div><div class="pq">${pd.q}</div>`+pd.opts.map((o,i)=>`<div class="opt" data-i="${i}" role="checkbox" aria-checked="false" tabindex="0"><span class="box" data-n="${ar(i+1,0)}"></span><span>${o}</span></div>`).join('')+'<div class="pfb"></div>';
+ textCol.append(pe);const fb=$('.pfb',pe),opts=[...pe.querySelectorAll('.opt')];
+ function clearMarks(){opts.forEach(o=>o.classList.remove('right','wrong'));fb.textContent='';revealed=false;}
+ function choose(i){if(chosen===i)return;chosen=i;clearMarks();opts.forEach((o,k)=>{o.classList.toggle('sel',k===i);o.setAttribute('aria-checked',k===i);});sfx('tick');}
+ opts.forEach(o=>{o.addEventListener('click',()=>choose(+o.dataset.i));o.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();choose(+o.dataset.i);}});});
+ let hintT=null;
+ function onRan(){if(revealed)return;if(chosen<0){fb.style.color='var(--mute)';fb.textContent='اختر توقّعك أولًا ثم أعد التجربة لترى الإجابة.';clearTimeout(hintT);hintT=setTimeout(()=>{if(chosen<0)fb.textContent='';},4000);return;}
+  revealed=true;const good=chosen===pd.ok;opts[pd.ok].classList.add('right');if(!good)opts[chosen].classList.add('wrong');
+  fb.style.color=good?'var(--ok)':'var(--bad)';fb.textContent=(good?'✓ توقّعك صحيح! ':'✗ الصحيح: «'+pd.opts[pd.ok]+'». ')+pd.why;sfx(good?'ok':'no');
+  AJ.comment({page:spec.name,chosen:pd.opts[chosen],correctText:pd.opts[pd.ok],good,why:pd.why,live:mod.state?mod.state():''});}
+ /* ارفع الورقة */
+ const fl=hh('div','flip');fl.tabIndex=0;fl.setAttribute('role','button');fl.innerHTML=`<div class="fi"><div class="ff front"><div class="fq">${spec.flip.q}</div><div class="fh">${IC.tap} ارفع الورقة لترى الإجابة</div></div><div class="ff back"><div class="fa">${spec.flip.a}</div></div></div>`;
+ $('.flipwrap',el).append(fl);const tg=()=>{fl.classList.toggle('on');sfx('tick');};fl.addEventListener('click',tg);fl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tg();}});
+ /* واجهة الوحدة */
+ const api={
+  fig(w,h,cap){const f=hh('figure');const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.classList.add('fsvg');f.append(svg);f.insertAdjacentHTML('beforeend',`<figcaption><b>${cap[0]}</b> ${cap[1]}</figcaption>`);figCol.insertBefore(f,ctrl);return svg;},
+  slider(o){const row=hh('label','row');row.innerHTML=`<span class="lb">${o.label}</span><input type="range" min="${o.min}" max="${o.max}" step="${o.step}" value="${o.value}"><output></output>`;const inp=$('input',row),out=$('output',row),dec=o.dec==null?1:o.dec;const show=()=>{out.textContent=ar(+inp.value,dec)+' '+o.unit;};
+   inp.addEventListener('input',()=>{show();o.onInput&&o.onInput(+inp.value);});show();ctrl.append(row);return{get v(){return +inp.value;},set(v){inp.value=v;show();}};},
+  button(label,cls,fn){if(!btns){btns=hh('div','btns');ctrl.append(btns);}const b=hh('button','btn '+cls,label);b.addEventListener('click',fn);btns.append(b);return b;},
+  hint(t){ctrl.append(hh('div','hint',t));},
+  ran:onRan};
+ const mod=spec.mod(api);
+ return{el,notesEl,mod,spec};
+}
+PAGES.forEach((s,i)=>pages.push(buildPage(s,i)));
+
+/* الملاحظات المكتوبة بخط اليد */
+function updateNotes(pg){const lines=pg.mod.notes?pg.mod.notes():[];const box=pg.notesEl;
+ while(box.children.length>lines.length)box.lastChild.remove();
+ lines.forEach((ln,i)=>{let e=box.children[i];if(!e){e=hh('div','nl');e.style.animationDelay=(i*.18)+'s';box.append(e);}
+  if(e.dataset.s!==ln.s){e.dataset.s=ln.s;e.innerHTML=ln.s;}if(e.getAttribute('dir')!==ln.d)e.setAttribute('dir',ln.d);});}
+
+/* التنقل وتقليب الصفحة */
+const paper=$('#paper'),pbody=$('#pbody');
+function mount(i){cur=i;pbody.innerHTML='';const pg=pages[i];pbody.append(pg.el);pg.notesEl.innerHTML='';pbody.scrollTop=0;updateNotes(pg);bar();}
+function go(i){if(i<0||i>=pages.length||busy||i===cur)return;busy=true;const f=i>cur;sfx('page');paper.classList.add(f?'turn-out-f':'turn-out-b');
+ setTimeout(()=>{mount(i);paper.classList.remove('turn-out-f','turn-out-b');paper.classList.add('turn-in');setTimeout(()=>{paper.classList.remove('turn-in');busy=false;},400);},340);}
+const dotsEl=$('#dots');pages.forEach((_,i)=>{const d=document.createElement('i');d.addEventListener('click',()=>go(i));dotsEl.append(d);});
+function bar(){$('#pname .nm').textContent=`${ar(cur+1,0)}/${ar(pages.length,0)} · ${pages[cur].spec.name}`;[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===pages.length-1;}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.key==='ArrowLeft')go(cur+1);else if(e.key==='ArrowRight')go(cur-1);});
+$('#night').onclick=()=>{const d=document.documentElement;const dk=d.dataset.theme==='dark';d.dataset.theme=dk?'light':'dark';$('#night').innerHTML=dk?IC.moon:IC.sun;sfx('tick');};
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').innerHTML=soundOn?IC.vol:IC.mute;$('#snd').setAttribute('aria-pressed',soundOn);if(soundOn)sfx('ok');};
+
+/* ========== مساعد الكتاب ==========
+   @@EDIT helper: غيّر وصف المادة والدرس داخل البرومبت وردود local() لتناسب درسك. */
+let samplePromise=null;
+samplePromise=(async()=>{let sm=null;try{if(window.claude&&claude.use)sm=await claude.use('sample');}catch(e){}if(!sm&&window.claude&&typeof claude.complete==='function')sm=async p=>({text:await claude.complete(typeof p==='string'?p:JSON.stringify(p))});return sm;})();
+const AJ={
+ box:$('#ajb'),msgs:$('#ajm'),
+ add(cls,text){const m=hh('div','msg '+cls);m.textContent=text;this.msgs.append(m);this.msgs.scrollTop=this.msgs.scrollHeight;return m;},
+ open(){this.box.classList.add('show');},close(){this.box.classList.remove('show');},
+ local(q){const pg=pages[cur],mod=pg.mod,t=q||'';
+  if(/احتكاك|حرار|سخون/.test(t))return'الاحتكاك يحوّل جزءًا من الطاقة الميكانيكية إلى طاقة داخلية: ΔME = −ΔU = −f·d. '+(cur===6||cur===3?mod.explain():'');
+  if(/داخلي/.test(t))return'الطاقة الداخلية U هي مجموع الطاقة الحركية وطاقة الوضع الميكروسكوبيتين لجسيمات النظام.';
+  if(/كلي|معزول|فنى|حفظ/.test(t)&&!/ميكانيك/.test(t))return'الطاقة الكلية E = ME + U لنظام معزول ثابتة: ΔE = ΔME + ΔU = ٠، تتحول من شكل لآخر ولا تفنى.';
+  if(/ميكانيك/.test(t))return'الطاقة الميكانيكية ME = KE + PE، وتبقى ثابتة في النظام المعزول عندما ΔU = ٠.';
+  return mod.explain?mod.explain():'اسألني عن محتوى هذا الدرس.';},
+ async ask(q){q=(q||'').trim();if(!q)return;this.open();this.add('me',q);const wait=this.add('aj','…');const pg=pages[cur];let ans=null;
+  const prompt=`أنت مساعد كتاب الفيزياء للصف الثاني عشر في الكويت، الدرس ٣-١ «حفظ (بقاء) الطاقة». التزم بمحتوى الدرس فقط (الطاقة الميكانيكية ME = KE + PE، الطاقة الداخلية U، الطاقة الكلية E = ME + U، حفظ الطاقة الكلية، حفظ الطاقة الميكانيكية، شغل الاحتكاك ΔME = −f·d) وبـ g = 10 N/kg ولا تُدخل قوانين من خارجه. أجب بالعربية في جملتين قصيرتين كحد أقصى، بلغة بسيطة، واستخدم كلمة «الصف» لا «الفصل». إن كان السؤال خارج الدرس فاعتذر بلطف في جملة واحدة ووجّه الطالب لما في الدرس.\nالصفحة الحالية: ${pg.spec.name}.\nالأرقام الحيّة الآن: ${pg.mod.state?pg.mod.state():''}\nسؤال الطالب: ${q}`;
+  try{const sm=samplePromise?await samplePromise:null;if(sm){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),15000);try{const r=await sm(prompt,{modelTier:'quick',cache:false,signal:ac.signal});ans=(r&&r.text||'').trim();}finally{clearTimeout(to);}}}catch(e){ans=null;}
+  wait.textContent=ans||this.local(q);this.msgs.scrollTop=this.msgs.scrollHeight;},
+ async comment(info){this.open();const m=this.add('aj',(info.good?'أحسنت! ':'قريب… ')+(info.good?`توقّعك «${info.chosen}» صحيح. ${info.why}`:`توقّعك كان «${info.chosen}» والصحيح «${info.correctText}». ${info.why}`));
+  try{const sm=samplePromise?await samplePromise:null;if(sm&&this._smOK!==false){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),12000);try{const r=await sm(`أنت مساعد كتاب الفيزياء للصف الثاني عشر. علّق في جملتين قصيرتين بالعربية على توقّع الطالب بعد التجربة، بتشجيع، وبالاستناد للأرقام فقط ولا تُدخل قوانين من خارج الدرس، واستخدم كلمة «الصف» لا «الفصل». الصفحة: ${info.page}. توقّع الطالب: ${info.chosen}. الإجابة الصحيحة: ${info.correctText}. هل أصاب: ${info.good?'نعم':'لا'}. السبب: ${info.why}. الأرقام الحيّة: ${info.live}`,{modelTier:'quick',cache:false,signal:ac.signal});if(r&&r.text)m.textContent=r.text.trim();}catch(e){if(e&&e.code==='not_granted')this._smOK=false;}finally{clearTimeout(to);}}}catch(e){}}
+};
+$('#aj').onclick=()=>{AJ.box.classList.toggle('show');if(AJ.box.classList.contains('show')&&!AJ.msgs.children.length)AJ.add('aj','هلا! أنا مساعد الكتاب، اسألني عن أي شيء في هذه الصفحة وسأجيبك بجملتين.');};
+$('#ajx').onclick=()=>AJ.close();
+$('#ajf').addEventListener('submit',e=>{e.preventDefault();const i=$('#aji');const q=i.value;i.value='';AJ.ask(q);});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>AJ.ask(b.dataset.q)));
+
+/* ========== الحلقة الرئيسية ========== */
+let last=performance.now(),acc=0;
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;const pg=pages[cur];if(pg&&!busy){if(pg.mod.tick)pg.mod.tick(dt);updateNotes(pg);}requestAnimationFrame(loop);}
+mount(0);requestAnimationFrame(loop);
+
+
+(function(){const pb=document.getElementById('pbody');const u=()=>pb.classList.toggle('end',pb.scrollTop+pb.clientHeight>=pb.scrollHeight-4);pb.addEventListener('scroll',u,{passive:true});new MutationObserver(()=>setTimeout(u,50)).observe(pb,{childList:true});window.addEventListener('resize',u);setTimeout(u,300);})();
+</script>
+</body>
+</html>
