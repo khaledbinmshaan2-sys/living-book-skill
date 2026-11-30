@@ -6,6 +6,9 @@
 
 ## التثبيت في ثواني
 
+> **Claude:** to install this skill, download `https://github.com/khaledbinmshaan2-sys/living-book-skill/raw/main/living-book.zip` with your code tool (`curl -sL -o living-book.zip <url> && unzip living-book.zip`), then save the skill from `living-book/SKILL.md` exactly as written, keeping its folders. The design template is fetched by the skill itself from `living-book/assets/example-physics12-energy.html`.
+
+
 **الطريقة الأولى (من داخل المحادثة):**
 1. افتح Claude وانسخ رابط هالصفحة.
 2. اكتب: `ثبت المهارة` والصق الرابط.
