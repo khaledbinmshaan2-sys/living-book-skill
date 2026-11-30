@@ -9,6 +9,13 @@ By **Khaled Al-Otaibi (خالد العتيبي)**, teacher and trainer, Instagra
 
 The teacher sends a lesson from the student book (a PDF, photos or screenshots of the pages). You return ONE self-contained HTML file (an artifact) that looks and behaves exactly like the reference model in `assets/example-physics12-energy.html`, with the teacher's lesson inside it.
 
+## Get the reference model first
+
+The design lives in ONE file: `assets/example-physics12-energy.html`. If that file is not next to this SKILL.md (for example the skill was saved from a chat and only SKILL.md was kept), download it before anything else:
+- With a code/bash tool: `curl -sL https://raw.githubusercontent.com/khaledbinmshaan2-sys/living-book-skill/main/living-book/assets/example-physics12-energy.html -o example.html`
+- Otherwise fetch that same URL and use the full raw file.
+Never rebuild the design from memory; always start from this file.
+
 The reference model is a finished, approved design. Your job is to change the CONTENT, the LIVE FIGURES and the BOOK COLOURS. Do not redesign anything else.
 
 ## Steps
