@@ -5,7 +5,7 @@ The reference model `assets/example-physics12-energy.html` is the approved desig
 ## What stays exactly the same
 - Flat light background tinted from the book colour with a faint dot grid. No outer frame around the page.
 - Top row: dark pill with the unit/chapter/lesson line (right), page name (centre), round dark page-number badge (left).
-- Title: large, the LAST word in the accent colour, English name under it in italic serif.
+- Title: large, the LAST word in the accent colour, English name under it in italic serif only when the book has one (otherwise nothing under the title).
 - Three columns on a computer: text column (right), live figure + controls (centre), margin card (left). On a phone: one column, title first, then the live figure, then the text.
 - Cards: rounded 26px, soft border, card tint `--cd`. Labels are small dark pills («توقّع قبل أن تجرّب», «هامش الصفحة»).
 - Prediction options: numbered dark circles, white rows. Right answer turns green, wrong turns red, then the reason appears.

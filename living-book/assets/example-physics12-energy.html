@@ -201,6 +201,7 @@ input[type=range]::-webkit-slider-thumb{background:var(--bk);border:4px solid va
 @media(max-width:720px){#stage{inset:0 0 76px 0}.cols{padding:8px 16px 26px}.runhead{padding:14px 16px 4px}h1{margin-inline-start:0;padding-inline-start:0}}
 .opt.sel .box::before,.opt.right .box::before,.opt.wrong .box::before{content:none}
 @media(max-width:720px){.col.text{display:contents}.col.text>h1{order:-2}.col.fig{order:-1}.cols{row-gap:12px}}
+#aj.nudge{position:relative}#aj.nudge::after{content:'';position:absolute;top:4px;inset-inline-end:4px;width:12px;height:12px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 3px rgba(232,89,12,.25);animation:njp 1.2s ease-in-out infinite}@keyframes njp{50%{transform:scale(1.35)}}@media (prefers-reduced-motion:reduce){#aj.nudge::after{animation:none}}
 </style>
 </head>
 <body>
@@ -561,7 +562,7 @@ const pages=[];let cur=0,busy=false;
 function buildPage(spec,idx){
  const el=hh('section','page');
  el.innerHTML=`<div class="runhead"><span>${RUNHEAD}</span><span class="sub">${spec.name}</span><span class="pg">${ar(BOOKPAGES[idx]||0,0)}</span></div>
- <div class="cols"><div class="col text"><h1>${spec.title.replace(/(\S+)$/,'<span class="r">$1</span>')}<small>${spec.en}</small></h1>${spec.body}${spec.eq}</div><div class="col fig"></div><div class="col margin"><div class="mh">${IC.pen} هامش الصفحة</div><div class="notes"></div><div class="flipwrap"></div></div></div>`;
+ <div class="cols"><div class="col text"><h1>${spec.title.replace(/(\S+)$/,'<span class="r">$1</span>')}${spec.en?`<small>${spec.en}</small>`:""}</h1>${spec.body}${spec.eq}</div><div class="col fig"></div><div class="col margin"><div class="mh">${IC.pen} هامش الصفحة</div><div class="notes"></div><div class="flipwrap"></div></div></div>`;
  const textCol=$('.text',el),figCol=$('.fig',el),notesEl=$('.notes',el);
  const ctrl=hh('div','ctrl');figCol.append(ctrl);let btns=null;
  /* توقّع */
@@ -628,10 +629,10 @@ const AJ={
   const prompt=`أنت مساعد كتاب الفيزياء للصف الثاني عشر في الكويت، الدرس ٣-١ «حفظ (بقاء) الطاقة». التزم بمحتوى الدرس فقط (الطاقة الميكانيكية ME = KE + PE، الطاقة الداخلية U، الطاقة الكلية E = ME + U، حفظ الطاقة الكلية، حفظ الطاقة الميكانيكية، شغل الاحتكاك ΔME = −f·d) وبـ g = 10 N/kg ولا تُدخل قوانين من خارجه. أجب بالعربية في جملتين قصيرتين كحد أقصى، بلغة بسيطة، واستخدم كلمة «الصف» لا «الفصل». إن كان السؤال خارج الدرس فاعتذر بلطف في جملة واحدة ووجّه الطالب لما في الدرس.\nالصفحة الحالية: ${pg.spec.name}.\nالأرقام الحيّة الآن: ${pg.mod.state?pg.mod.state():''}\nسؤال الطالب: ${q}`;
   try{const sm=samplePromise?await samplePromise:null;if(sm){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),15000);try{const r=await sm(prompt,{modelTier:'quick',cache:false,signal:ac.signal});ans=(r&&r.text||'').trim();}finally{clearTimeout(to);}}}catch(e){ans=null;}
   wait.textContent=ans||this.local(q);this.msgs.scrollTop=this.msgs.scrollHeight;},
- async comment(info){this.open();const m=this.add('aj',(info.good?'أحسنت! ':'قريب… ')+(info.good?`توقّعك «${info.chosen}» صحيح. ${info.why}`:`توقّعك كان «${info.chosen}» والصحيح «${info.correctText}». ${info.why}`));
+ async comment(info){if(!this.box.classList.contains('show'))$('#aj').classList.add('nudge');const m=this.add('aj',(info.good?'أحسنت! ':'قريب… ')+(info.good?`توقّعك «${info.chosen}» صحيح. ${info.why}`:`توقّعك كان «${info.chosen}» والصحيح «${info.correctText}». ${info.why}`));
   try{const sm=samplePromise?await samplePromise:null;if(sm&&this._smOK!==false){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),12000);try{const r=await sm(`أنت مساعد كتاب الفيزياء للصف الثاني عشر. علّق في جملتين قصيرتين بالعربية على توقّع الطالب بعد التجربة، بتشجيع، وبالاستناد للأرقام فقط ولا تُدخل قوانين من خارج الدرس، واستخدم كلمة «الصف» لا «الفصل». الصفحة: ${info.page}. توقّع الطالب: ${info.chosen}. الإجابة الصحيحة: ${info.correctText}. هل أصاب: ${info.good?'نعم':'لا'}. السبب: ${info.why}. الأرقام الحيّة: ${info.live}`,{modelTier:'quick',cache:false,signal:ac.signal});if(r&&r.text)m.textContent=r.text.trim();}catch(e){if(e&&e.code==='not_granted')this._smOK=false;}finally{clearTimeout(to);}}}catch(e){}}
 };
-$('#aj').onclick=()=>{AJ.box.classList.toggle('show');if(AJ.box.classList.contains('show')&&!AJ.msgs.children.length)AJ.add('aj','هلا! أنا مساعد الكتاب، اسألني عن أي شيء في هذه الصفحة وسأجيبك بجملتين.');};
+$('#aj').onclick=()=>{$('#aj').classList.remove('nudge');AJ.box.classList.toggle('show');if(AJ.box.classList.contains('show')&&!AJ.msgs.children.length)AJ.add('aj','هلا! أنا مساعد الكتاب، اسألني عن أي شيء في هذه الصفحة وسأجيبك بجملتين.');};
 $('#ajx').onclick=()=>AJ.close();
 $('#ajf').addEventListener('submit',e=>{e.preventDefault();const i=$('#aji');const q=i.value;i.value='';AJ.ask(q);});
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>AJ.ask(b.dataset.q)));
